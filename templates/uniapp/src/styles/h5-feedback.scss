@@ -14,22 +14,23 @@ uni-modal .uni-mask {
 /* uni.showToast / uni.showLoading */
 uni-toast {
   .uni-sample-toast {
+    background-color: rgba(0, 0, 0, 0.75);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    backdrop-filter: blur(8px);
+    padding: 10px 16px;
+    line-height: 1.5;
+    display: inline-block;
+    margin: 0;
+    font-weight: 400;
+    color: #fff;
+    text-align: center;
+    max-width: 100%;
+    word-break: break-word;
+    white-space: normal;
+
     .uni-simple-toast__text {
-      display: inline-block;
-      margin: 0;
-      padding: 10px 16px;
       font-size: 14px;
-      font-weight: 400;
-      line-height: 1.5;
-      color: #fff;
-      text-align: center;
-      background-color: rgba(0, 0, 0, 0.75);
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-      backdrop-filter: blur(8px);
-      max-width: 100%;
-      word-break: break-word;
-      white-space: normal;
     }
   }
 
@@ -40,6 +41,7 @@ uni-toast {
     justify-content: center;
     box-sizing: border-box;
     width: 7.5em;
+    height: auto;
     min-height: 7.5em;
     padding: 16px 12px;
     background-color: rgba(0, 0, 0, 0.75);
@@ -52,7 +54,6 @@ uni-toast {
       width: 38px !important;
       height: 38px !important;
       margin: 0 0 8px;
-      vertical-align: baseline !important;
     }
 
     .uni-toast__content {
