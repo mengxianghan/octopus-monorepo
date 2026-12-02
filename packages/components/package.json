@@ -1,0 +1,46 @@
+{
+  "name": "@octopus/components",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "智学前端共享组件（源码分发；/mobile、/pc、/uniapp 子路径为平台专属）",
+  "author": "",
+  "license": "ISC",
+  "keywords": [],
+  "exports": {
+    ".": "./src/common/index.ts",
+    "./mobile": "./src/mobile/index.ts",
+    "./pc": "./src/pc/index.ts",
+    "./uniapp": "./src/uniapp/index.ts",
+    "./uniapp/*": "./src/uniapp/*"
+  },
+  "scripts": {},
+  "peerDependencies": {
+    "@wot-ui/ui": "^2.2.0",
+    "antdv-next": "^1.0.0",
+    "vant": "^4.0.0",
+    "vue": ">=3.4.0"
+  },
+  "peerDependenciesMeta": {
+    "@wot-ui/ui": {
+      "optional": true
+    },
+    "antdv-next": {
+      "optional": true
+    },
+    "vant": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@octopus/utils": "workspace:*",
+    "lodash-es": "catalog:prod"
+  },
+  "devDependencies": {
+    "@types/lodash-es": "catalog:dev",
+    "@wot-ui/ui": "catalog:uniapp",
+    "antdv-next": "catalog:web",
+    "typescript": "catalog:dev",
+    "vant": "catalog:web",
+    "vue": "catalog:web"
+  }
+}

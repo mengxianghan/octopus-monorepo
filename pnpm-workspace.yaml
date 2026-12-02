@@ -1,0 +1,123 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+  - 'templates/*'
+
+# catalog 使用规则：
+# 1. 公共依赖（web 和 uniapp 都用、版本一致）：dependencies → catalogs.prod，devDependencies → catalogs.dev
+# 2. 单侧独有或版本分裂的依赖：web 侧 → catalogs.web，uniapp 侧 → catalogs.uniapp
+# 3. 给某项目加不同版本依赖时，手动把该包移入 web/uniapp 组，不要让 pnpm 自动生成 conflicts_*
+catalogs:
+  # 公共 devDependencies（web + uniapp 都用 / 全 repo 工具链）
+  dev:
+    '@antfu/eslint-config': ^9.2.0
+    '@commitlint/cli': ^21.2.1
+    '@commitlint/config-conventional': ^21.2.0
+    '@iconify-json/lucide': ^1.2.0
+    '@iconify-json/tabler': ^1.2.0
+    '@iconify-json/tdesign': ^1.2.0
+    '@iconify-json/weui': ^1.2.0
+    '@iconify/tailwind': ^1.2.0
+    '@types/fs-extra': ^11.0.4
+    '@types/lodash-es': ^4.17.12
+    cli-table3: ^0.6.5
+    autoprefixer: ^10.5.4
+    consola: ^3.4.2
+    eslint: ^10.8.0
+    eslint-plugin-format: ^2.0.1
+    esno: ^4.8.0
+    fs-extra: ^11.3.6
+    husky: ^9.1.7
+    lint-staged: ^17.2.0
+    postcss: ^8.5.23
+    sass: ^1.102.0
+    tailwindcss: ^3.4.19
+    tsdown: ^0.23.7
+    turbo: ^2.6.3
+    typescript: ^5.9.3
+
+  # 公共 dependencies（web + uniapp 都用，版本一致）
+  prod:
+    axios: ^1.21.1
+    clsx: ^2.1.1
+    lodash-es: ^4.18.1
+    tailwind-merge: ^3.6.0
+    xy-enum: ^2.1.2
+
+  # uniapp 侧独有 + 被 @dcloudio 生态锁定的旧版本
+  uniapp:
+    '@dcloudio/types': ^3.4.8
+    '@dcloudio/uni-app': 3.0.0-5030420261029002
+    '@dcloudio/uni-app-harmony': 3.0.0-5030420261029002
+    '@dcloudio/uni-app-plus': 3.0.0-5030420261029002
+    '@dcloudio/uni-automator': 3.0.0-5030420261029002
+    '@dcloudio/uni-cli-shared': 3.0.0-5030420261029002
+    '@dcloudio/uni-components': 3.0.0-5030420261029002
+    '@dcloudio/uni-h5': 3.0.0-5030420261029002
+    '@dcloudio/uni-mp-alipay': 3.0.0-5030420261029002
+    '@dcloudio/uni-mp-baidu': 3.0.0-5030420261029002
+    '@dcloudio/uni-mp-harmony': 3.0.0-5030420261029002
+    '@dcloudio/uni-mp-jd': 3.0.0-5030420261029002
+    '@dcloudio/uni-mp-kuaishou': 3.0.0-5030420261029002
+    '@dcloudio/uni-mp-lark': 3.0.0-5030420261029002
+    '@dcloudio/uni-mp-qq': 3.0.0-5030420261029002
+    '@dcloudio/uni-mp-toutiao': 3.0.0-5030420261029002
+    '@dcloudio/uni-mp-weixin': 3.0.0-5030420261029002
+    '@dcloudio/uni-mp-xhs': 3.0.0-5030420261029002
+    '@dcloudio/uni-quickapp-webview': 3.0.0-5030420261029002
+    '@dcloudio/uni-stacktracey': 3.0.0-5030420261029002
+    '@dcloudio/vite-plugin-uni': 3.0.0-5030420261029002
+    '@types/node': ^22.15.17
+    '@uni-helper/axios-adapter': ^1.18.1
+    '@uni-helper/uni-app-types': 1.0.0-alpha.6
+    '@uni-helper/vite-plugin-uni-layouts': ^0.1.11
+    '@vue/runtime-core': 3.4.21
+    '@vue/tsconfig': ^0.7.0
+    '@wot-ui/ui': ^2.2.0
+    cross-env: ^7.0.3
+    filesize: ^10.1.6
+    miniprogram-api-typings: ^4.0.7
+    miniprogram-ci: ^2.1.14
+    nanoid: 3.3.11
+    picocolors: ^1.1.1
+    pinia: 2.2.4
+    source-map-js: ^1.2.1
+    tailwindcss-rem-to-px: ^0.1.1
+    uni-vant-http: ^1.0.2
+    uni-vant-router: ^1.0.4
+    uni-vant-storage: ^1.0.0
+    vite: 5.2.8
+    vue: 3.4.21
+    vue-i18n: ^9.1.9
+    vue-tsc: ^2.2.12
+    weapp-tailwindcss: ^4.1.6
+
+  # web 侧（h5/pc/packages）独有 + 版本分裂的 web 版本
+  web:
+    '@antdv-next/auto-import-resolver': ^1.1.0
+    '@antdv-next/icons': ^1.1.1
+    '@thedutchcoder/postcss-rem-to-px': ^0.0.2
+    '@types/node': ^26.1.1
+    '@vant/auto-import-resolver': ^1.3.0
+    '@vitejs/plugin-vue': ^6.0.8
+    '@vue/shared': ^3.5.40
+    '@vue/tsconfig': ^0.9.1
+    '@vueuse/core': ^14.3.0
+    antdv-next: ^1.4.5
+    js-cookie: ^3.0.8
+    pinia: ^4.0.2
+    postcss-pxtorem: ^6.1.0
+    rollup-plugin-visualizer: ^7.0.1
+    unplugin-auto-import: ^21.0.0
+    unplugin-vue-components: ^32.1.0
+    vant: ^4.10.0
+    vconsole: ^3.15.1
+    vite: ^8.1.5
+    vite-plugin-vue-layouts-next: ^2.1.0
+    vue: ^3.5.40
+    vue-router: ^5.2.0
+    vue-tsc: ^3.3.8
+    xy-http: ^2.0.1
+    xy-storage: ^4.0.0
+catalog:
+  '@dcloudio/vue-cli-plugin-uni': 2.0.2-4060620250520001

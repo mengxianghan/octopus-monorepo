@@ -1,0 +1,62 @@
+{
+  "name": "@octopus/utils",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "智学前端共享工具函数（/uniapp 子路径为 uniapp 专属）",
+  "author": "",
+  "license": "ISC",
+  "keywords": [],
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./uniapp": {
+      "import": {
+        "types": "./dist/uniapp/index.d.ts",
+        "default": "./dist/uniapp/index.js"
+      },
+      "require": {
+        "types": "./dist/uniapp/index.d.cts",
+        "default": "./dist/uniapp/index.cjs"
+      }
+    },
+    "./uniapp/mqtt": {
+      "import": {
+        "types": "./dist/uniapp/mqtt.d.ts",
+        "default": "./dist/uniapp/mqtt.js"
+      },
+      "require": {
+        "types": "./dist/uniapp/mqtt.d.cts",
+        "default": "./dist/uniapp/mqtt.cjs"
+      }
+    }
+  },
+  "main": "dist/index.cjs",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsdown --watch",
+    "build": "tsdown"
+  },
+  "dependencies": {
+    "clsx": "catalog:prod",
+    "lodash-es": "catalog:prod",
+    "tailwind-merge": "catalog:prod"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "catalog:uniapp",
+    "@types/lodash-es": "catalog:dev",
+    "tsdown": "catalog:dev",
+    "typescript": "catalog:dev"
+  }
+}

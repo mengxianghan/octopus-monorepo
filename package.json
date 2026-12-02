@@ -1,0 +1,44 @@
+{
+  "name": "octopus-monorepo",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@10.20.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "create:component": "esno scripts/create-component.ts",
+    "create:page": "esno scripts/create-page.ts",
+    "create:project": "esno scripts/create-project.ts",
+    "create:store": "esno scripts/create-store.ts",
+    "lint:fix": "turbo run lint:fix",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "catalog:dev",
+    "@commitlint/cli": "catalog:dev",
+    "@commitlint/config-conventional": "catalog:dev",
+    "@types/fs-extra": "catalog:dev",
+    "@types/lodash-es": "catalog:dev",
+    "consola": "catalog:dev",
+    "eslint": "catalog:dev",
+    "eslint-plugin-format": "catalog:dev",
+    "esno": "catalog:dev",
+    "fs-extra": "catalog:dev",
+    "husky": "catalog:dev",
+    "lint-staged": "catalog:dev",
+    "lodash-es": "catalog:prod",
+    "turbo": "catalog:dev",
+    "typescript": "catalog:dev"
+  },
+  "lint-staged": {
+    "*.{ts,vue,js,json,scss}": [
+      "pnpm exec eslint --fix"
+    ]
+  }
+}
