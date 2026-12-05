@@ -2,9 +2,9 @@ import type { CSSProperties } from 'vue'
 
 export type ModalInstance = InstanceType<typeof import('./modal.vue')['default']>
 
-export type ModalClassNames = 'root'
+export type ModalClassNames = 'root' | 'close' | 'title' | 'content' | 'footer' | 'cancelButton' | 'confirmButton'
 
-export type ModalStyleNames = 'root'
+export type ModalStyleNames = 'root' | 'close' | 'title' | 'content' | 'footer' | 'cancelButton' | 'confirmButton'
 
 export interface ModalProps {
   title?: string

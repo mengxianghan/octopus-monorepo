@@ -4,6 +4,8 @@ import { APP_TITLE } from '@/constants'
 const stack = ['Vue 3', 'Vite', 'TypeScript', 'Tailwind CSS', 'Pinia', 'vue-router', 'antdv-next']
 
 const commands = [
+  { cmd: 'pnpm app vue-pc dev', desc: '启动开发' },
+  { cmd: 'pnpm app vue-pc build prod', desc: '构建' },
   { cmd: 'pnpm create:page vue-pc <name>', desc: '生成页面' },
   { cmd: 'pnpm create:component vue-pc <name>', desc: '生成组件' },
   { cmd: 'pnpm create:store vue-pc <name>', desc: '生成 store' },

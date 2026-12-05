@@ -1,6 +1,6 @@
 # 组件开发规范
 
-本规范由 monorepo 根目录的 `scripts/create-component.ts` 脚手架和现有组件共同约定。**新增组件（不管是全局组件还是私有组件）一律使用脚手架生成骨架，不要手写目录结构。脚手架已上提到 monorepo 根目录，在根目录执行 `pnpm create:component uniapp <name>`（第一个参数为目标项目名，同时支持 vue-h5 / vue-pc 等 vue 模板项目）。**
+本规范由 monorepo 根目录的 `scripts/create-component.ts` 脚手架和现有组件共同约定。**新增组件（不管是全局组件还是私有组件）一律使用脚手架生成骨架，不要手写目录结构。脚手架已上提到 monorepo 根目录，在根目录执行 `pnpm create:component uniapp <name>`（第一个参数为目标项目名，同时支持 vue-mobile / vue-pc 等 vue 模板项目）。**
 
 ## 组件的三种归属
 

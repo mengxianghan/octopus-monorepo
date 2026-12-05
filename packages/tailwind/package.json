@@ -31,6 +31,7 @@
   },
   "dependencies": {
     "@iconify-json/lucide": "catalog:dev",
+    "@iconify-json/ri": "catalog:dev",
     "@iconify-json/tabler": "catalog:dev",
     "@iconify-json/tdesign": "catalog:dev",
     "@iconify-json/weui": "catalog:dev",

@@ -4,100 +4,80 @@
     {
       "path": "pages/index/index",
       "style": {
+        "navigationBarTitleText": "首页",
         "enablePullDownRefresh": false
       }
     },
     {
-      "path": "pages/user/index",
+      "path": "pages/components/index",
       "style": {
-        "navigationBarTitleText": "我的",
-        "enablePullDownRefresh": false
-      }
-    },
-    {
-      "path": "pages/shopping-car/index",
-      "style": {
-        "navigationBarTitleText": "购物车",
-        "enablePullDownRefresh": false
-      },
-      "meta": {
-        "requiresAuth": true
+        "navigationBarTitleText": "组件"
       }
     }
   ],
   "subPackages": [
     {
-      "root": "subpackages/user",
+      "root": "subpackages/component",
       "pages": [
         {
-          "path": "pages/login/index",
+          "path": "pages/container/index",
           "style": {
-            "navigationBarTitleText": "登录",
-            "enablePullDownRefresh": false
+            "navigationBarTitleText": "Container"
           }
         },
         {
-          "path": "pages/info/index",
+          "path": "pages/nav-bar/index",
           "style": {
-            "navigationBarTitleText": "用户信息",
-            "enablePullDownRefresh": false
-          },
-          "meta": {
-            "requiresAuth": true
+            "navigationBarTitleText": "NavBar",
+            "navigationStyle": "custom"
           }
         },
         {
-          "path": "pages/feedback-test/index",
+          "path": "pages/fixed/index",
           "style": {
-            "navigationBarTitleText": "反馈组件测试",
-            "enablePullDownRefresh": false
+            "navigationBarTitleText": "Fixed"
           }
         },
         {
-          "path": "pages/container-test/index",
+          "path": "pages/list/index",
           "style": {
-            "navigationBarTitleText": "Container 测试",
-            "enablePullDownRefresh": false
+            "navigationBarTitleText": "List"
           }
         },
         {
-          "path": "pages/container-test/default/index",
+          "path": "pages/modal/index",
           "style": {
-            "navigationBarTitleText": "Container-默认模式",
-            "enablePullDownRefresh": false
+            "navigationBarTitleText": "Modal"
           }
         },
         {
-          "path": "pages/container-test/fixed-footer/index",
+          "path": "pages/safe-area/index",
           "style": {
-            "navigationBarTitleText": "Container-固定高度+footer",
-            "enablePullDownRefresh": false
-          }
-        },
-        {
-          "path": "pages/container-test/fixed-overflow/index",
-          "style": {
-            "navigationBarTitleText": "Container-溢出滚动",
-            "enablePullDownRefresh": false
-          }
-        },
-        {
-          "path": "pages/container-test/header-bg/index",
-          "style": {
-            "navigationBarTitleText": "Container-header+背景图",
-            "enablePullDownRefresh": false
-          }
-        },
-        {
-          "path": "pages/container-test/classes-styles/index",
-          "style": {
-            "navigationBarTitleText": "Container-类名样式透传",
-            "enablePullDownRefresh": false
+            "navigationBarTitleText": "SafeArea"
           }
         }
       ]
     }
   ],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1677ff",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/images/tabbar-icon-home.png",
+        "selectedIconPath": "static/images/tabbar-icon-home-active.png"
+      },
+      {
+        "pagePath": "pages/components/index",
+        "text": "组件",
+        "iconPath": "static/images/tabbar-icon-components.png",
+        "selectedIconPath": "static/images/tabbar-icon-components-active.png"
+      }
+    ]
+  },
   "easycom": {
     "autoscan": true,
     "custom": {
@@ -110,30 +90,5 @@
     "navigationBarTitleText": "",
     "navigationBarBackgroundColor": "#F8F8F8",
     "backgroundColor": "#F8F8F8"
-  },
-  "tabBar": {
-    "backgroundColor": "#fff",
-    "color": "#999",
-    "selectedColor": "#333",
-    "list": [
-      {
-        "pagePath": "pages/index/index",
-        "text": "首页",
-        "iconPath": "static/images/tabbar-icon-home.png",
-        "selectedIconPath": "static/images/tabbar-icon-home-active.png"
-      },
-      {
-        "pagePath": "pages/shopping-car/index",
-        "text": "购物车",
-        "iconPath": "static/images/tabbar-icon-shopping-car.png",
-        "selectedIconPath": "static/images/tabbar-icon-shopping-car-active.png"
-      },
-      {
-        "pagePath": "pages/user/index",
-        "text": "我的",
-        "iconPath": "static/images/tabbar-icon-user.png",
-        "selectedIconPath": "static/images/tabbar-icon-user-active.png"
-      }
-    ]
   }
 }

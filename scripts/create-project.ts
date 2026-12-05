@@ -7,7 +7,7 @@ import { listProjects } from './utils'
 /**
  * 项目脚手架（根目录执行）：
  *   pnpm create:project <template> <name>
- *   - template：templates/ 下的模板目录名（如 uniapp、vue-h5、vue-pc），缺省时交互选择
+ *   - template：templates/ 下的模板目录名（如 uniapp、vue-mobile、vue-pc），缺省时交互选择
  *   - name：新项目名（kebab-case），从模板拷贝到 apps/<name> 并改写 package.json 的 name
  */
 

@@ -23,9 +23,10 @@ pnpm dev              # 并行启动所有 dev 任务
 pnpm lint / test      # 全量 lint / 测试
 pnpm clean            # 清理产物和 node_modules
 
-# 只操作某个包
-pnpm turbo run build --filter=<包名>
-pnpm turbo run dev --filter=<包名>...
+# 只操作某个应用（pnpm app 转发 turbo --filter；省略项目名/命令时交互选择）
+pnpm app <项目> dev            # 启动开发，如 pnpm app uniapp dev（uniapp 自动映射 dev:h5）
+pnpm app <项目> build [环境]   # 构建，环境默认 test，如 pnpm app vue-mobile build prod
+pnpm app <项目> <任务>         # 透传任意任务，如 pnpm app vue-pc type-check
 ```
 
 ## 共享包
@@ -41,7 +42,7 @@ pnpm turbo run dev --filter=<包名>...
 
 ## 代码脚手架
 
-根目录统一提供项目 / 页面 / 组件 / store 生成脚本，同时支持 vue（vue-h5 / vue-pc）与 uniapp 模板：
+根目录统一提供项目 / 页面 / 组件 / store 生成脚本，同时支持 vue（vue-mobile / vue-pc）与 uniapp 模板：
 
 ```bash
 pnpm create:project <template> <name>   # 项目（从 templates/<template> 拷贝到 apps/<name>）
@@ -52,7 +53,7 @@ pnpm create:store <project> <name>      # Pinia store（生成到 src/store/<nam
 # 示例
 pnpm create:project uniapp my-app
 pnpm create:page uniapp pages/user/index
-pnpm create:component vue-h5 components/x-card
+pnpm create:component vue-mobile components/x-card
 pnpm create:store uniapp module/cart
 
 # 省略项目名时交互选择

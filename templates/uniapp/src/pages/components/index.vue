@@ -1,0 +1,73 @@
+<script setup lang="ts">
+import {
+  navigateToComponentContainer,
+  navigateToComponentFixed,
+  navigateToComponentList,
+  navigateToComponentModal,
+  navigateToComponentNavBar,
+  navigateToComponentSafeArea,
+} from '@/utils'
+
+const entries = [
+  {
+    name: 'Container',
+    desc: '页面骨架容器：背景图 / 固定高度 / 底部安全区',
+    onClick: navigateToComponentContainer,
+  },
+  {
+    name: 'NavBar',
+    desc: '自定义导航栏：胶囊自适应 / 插槽 / 背景图',
+    onClick: navigateToComponentNavBar,
+  },
+  {
+    name: 'Fixed',
+    desc: '固定定位：占位防遮挡 / 安全区 / 动态更新',
+    onClick: navigateToComponentFixed,
+  },
+  {
+    name: 'List',
+    desc: '滚动加载：加载中 / 完成 / 失败重试',
+    onClick: navigateToComponentList,
+  },
+  {
+    name: 'Modal',
+    desc: '弹窗：声明式 / 命令式 / 异步拦截',
+    onClick: navigateToComponentModal,
+  },
+  {
+    name: 'SafeArea',
+    desc: '安全区占位：刘海 / Home Indicator 适配',
+    onClick: navigateToComponentSafeArea,
+  },
+]
+</script>
+
+<template>
+  <container :classes="{ body: 'px-4 py-4' }">
+    <view class="mb-3 px-1 text-xs text-gray-400">
+      @octopus/components/uniapp
+    </view>
+    <view class="rounded-lg bg-white">
+      <view
+        v-for="(item, index) in entries"
+        :key="item.name"
+        class="flex items-center gap-3 px-4 py-3.5"
+        :class="index > 0 && 'border-0 border-t border-gray-100 border-solid'"
+        @click="item.onClick"
+      >
+        <view class="flex-1">
+          <view class="text-sm text-gray-900 font-medium">
+            {{ item.name }}
+          </view>
+          <view class="mt-0.5 text-xs text-gray-400">
+            {{ item.desc }}
+          </view>
+        </view>
+        <text class="iconify weui--arrow-outlined text-base text-gray-300" />
+      </view>
+    </view>
+  </container>
+</template>
+
+<style scoped lang="scss">
+</style>

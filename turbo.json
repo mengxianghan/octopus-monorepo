@@ -12,6 +12,23 @@
       "cache": false,
       "persistent": true
     },
+    "dev:mp-weixin": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true
+    },
+    "build:test": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
+    "build:pre": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
+    "build:prod": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
     "lint": {
       "dependsOn": ["^lint"]
     },

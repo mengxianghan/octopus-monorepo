@@ -7,9 +7,11 @@
     "node": ">=20"
   },
   "scripts": {
+    "app": "esno scripts/run-app.ts",
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
+    "lint:spell": "cspell lint --no-progress .",
     "test": "turbo run test",
     "clean": "turbo run clean && rm -rf node_modules",
     "create:component": "esno scripts/create-component.ts",
@@ -26,6 +28,7 @@
     "@types/fs-extra": "catalog:dev",
     "@types/lodash-es": "catalog:dev",
     "consola": "catalog:dev",
+    "cspell": "catalog:dev",
     "eslint": "catalog:dev",
     "eslint-plugin-format": "catalog:dev",
     "esno": "catalog:dev",

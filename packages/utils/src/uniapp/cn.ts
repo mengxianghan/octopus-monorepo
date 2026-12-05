@@ -54,6 +54,7 @@ function isFontSize(value: string) {
 }
 
 // 括号内是 # / rgb / hsl 的，归为颜色（text-[#fff] / 小程序转义的 text-_hfff_B）
+// cspell:ignore hfff
 function isTextColor(value: string) {
   if (textColorRe.test(value))
     return true

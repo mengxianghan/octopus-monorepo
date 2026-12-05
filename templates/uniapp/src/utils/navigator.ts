@@ -2,7 +2,7 @@ import { router } from '@/router'
 
 /**
  * 页面级导航方法：每个目标页面一个独立导出函数，参数统一为 query 对象（可选字段、便于扩展）。
- * 内部直接调 router.navigateTo / router.switchTab（@/router 的 uni-vant-router 实例，
+ * 内部直接调 router.navigateTo / router.reLaunch（@/router 的 uni-vant-router 实例，
  * 原生支持 query 对象，值可为 string / number / 数组，由 router 拼 querystring）。
  * 页面/组件内不拼路径、不内联 navigateTo；新增页面时在此补对应方法，并在 pages.json 注册同名路由。
  */
@@ -10,14 +10,14 @@ import { router } from '@/router'
 export function navigateBack() {
   const pages = getCurrentPages()
   if (pages.length === 1) {
-    switchTabToIndex()
+    relaunchToIndex()
     return
   }
   router.navigateBack()
 }
 
-export function switchTabToIndex() {
-  router.switchTab({
+export function relaunchToIndex() {
+  router.reLaunch({
     path: '/pages/index/index',
   })
 }
@@ -28,26 +28,38 @@ export function navigateTo(path: string) {
   })
 }
 
-export function navigateToLogin() {
+export function navigateToComponentContainer() {
   router.navigateTo({
-    path: '/subpackages/user/pages/login/index',
+    path: '/subpackages/component/pages/container/index',
   })
 }
 
-export function navigateToUserInfo() {
+export function navigateToComponentNavBar() {
   router.navigateTo({
-    path: '/subpackages/user/pages/info/index',
+    path: '/subpackages/component/pages/nav-bar/index',
   })
 }
 
-export function navigateToFeedbackTest() {
+export function navigateToComponentFixed() {
   router.navigateTo({
-    path: '/subpackages/user/pages/feedback-test/index',
+    path: '/subpackages/component/pages/fixed/index',
   })
 }
 
-export function navigateToContainerTest() {
+export function navigateToComponentList() {
   router.navigateTo({
-    path: '/subpackages/user/pages/container-test/index',
+    path: '/subpackages/component/pages/list/index',
+  })
+}
+
+export function navigateToComponentModal() {
+  router.navigateTo({
+    path: '/subpackages/component/pages/modal/index',
+  })
+}
+
+export function navigateToComponentSafeArea() {
+  router.navigateTo({
+    path: '/subpackages/component/pages/safe-area/index',
   })
 }

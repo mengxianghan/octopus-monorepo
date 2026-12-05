@@ -13,7 +13,7 @@ const PROJECT_GROUPS = ['templates', 'apps']
 export type ProjectFlavor = 'vue' | 'uniapp'
 
 export interface ProjectInfo {
-  /** 目录名，如 vue-h5 */
+  /** 目录名，如 vue-mobile */
   name: string
   /** 项目绝对路径 */
   dir: string

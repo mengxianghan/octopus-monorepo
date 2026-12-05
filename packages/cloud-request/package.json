@@ -1,0 +1,28 @@
+{
+  "name": "@octopus/cloud-request",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "智学前端共享云开发请求通道（源码分发；/wechat 微信小程序 wx.cloud、/web CloudBase js-sdk）",
+  "author": "",
+  "license": "ISC",
+  "keywords": [],
+  "exports": {
+    "./wechat": "./src/wechat/index.ts",
+    "./web": "./src/web/index.ts"
+  },
+  "scripts": {},
+  "peerDependencies": {
+    "@cloudbase/js-sdk": "^3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@cloudbase/js-sdk": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@cloudbase/js-sdk": "catalog:web",
+    "@dcloudio/types": "catalog:uniapp",
+    "miniprogram-api-typings": "catalog:uniapp",
+    "typescript": "catalog:dev"
+  }
+}

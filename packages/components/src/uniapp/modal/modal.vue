@@ -85,6 +85,7 @@ defineExpose({
     v-model="show"
     :z-index="1000"
     :close-on-click-modal="false"
+    custom-style="--wot-popup-bg: transparent;"
   >
     <view
       :class="cn(
@@ -96,7 +97,11 @@ defineExpose({
       <!-- 关闭按钮 -->
       <template v-if="showClose">
         <view
-          class="w-6 h-6 flex items-center justify-center absolute right-2 top-2 z-20 text-tertiary text-lg"
+          :class="cn(
+            'w-6 h-6 flex items-center justify-center absolute right-2 top-2 z-20 text-tertiary text-lg',
+            state?.classes?.close,
+          )"
+          :style="state?.styles?.close"
           @click="handleCancel"
         >
           <text class="iconify tdesign--close" />
@@ -110,7 +115,9 @@ defineExpose({
               'text-base font-medium text-center pt-6',
               showClose && 'pt-8',
               !showContent && showButton && 'pb-6',
+              state?.classes?.title,
             )"
+            :style="state?.styles?.title"
           >
             <slot name="title">
               {{ state?.title }}
@@ -124,8 +131,10 @@ defineExpose({
               'text-sm text-center px-5 pt-3 pb-7',
               !showTitle && 'py-6',
               showClose && !showTitle && 'pt-8',
-              !showButton && 'pb-6',
+              !showButton && 'pb-9',
+              state?.classes?.content,
             )"
+            :style="state?.styles?.content"
           >
             <slot>
               <rich-text :nodes="state?.content" />
@@ -135,11 +144,19 @@ defineExpose({
         <!-- 按钮 -->
         <template v-if="showButton">
           <slot name="footer">
-            <view class="flex items-center gap-3 px-6 pb-7">
+            <view
+              :class="cn('flex items-center gap-3 px-6 pb-7', state?.classes?.footer)"
+              :style="state?.styles?.footer"
+            >
               <!-- 取消按钮 -->
               <template v-if="state?.showCancelButton">
                 <view
-                  :class="cn('m-0 h-10 flex flex-1 items-center justify-center rounded-full border-none bg-fill-tertiary p-0 text-sm leading-normal text-body')"
+                  :class="cn(
+                    'm-0 h-10 flex flex-1 items-center justify-center rounded-full border-none bg-fill-tertiary p-0 text-sm leading-normal text-body',
+                    state?.classes?.cancelButton,
+                  )"
+                  :style="state?.styles?.cancelButton"
+                  hover-class="opacity-60"
                   @click="handleCancel"
                 >
                   {{ state?.cancelButtonText }}
@@ -148,7 +165,12 @@ defineExpose({
               <!-- 确定按钮 -->
               <template v-if="state?.showConfirmButton">
                 <button
-                  :class="cn('m-0 h-10 flex flex-1 items-center justify-center rounded-full border-none bg-primary p-0 text-sm leading-normal text-white')"
+                  :class="cn(
+                    'm-0 h-10 flex flex-1 items-center justify-center rounded-full border-none bg-primary p-0 text-sm leading-normal text-white',
+                    state?.classes?.confirmButton,
+                  )"
+                  :style="state?.styles?.confirmButton"
+                  hover-class="opacity-80"
                   @click="handleConfirm"
                 >
                   {{ state?.confirmButtonText }}

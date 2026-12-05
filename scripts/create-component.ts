@@ -9,7 +9,7 @@ import { resolveProject } from './utils'
 /**
  * 组件脚手架（根目录执行）：
  *   pnpm create:component <project> <name>
- *   - project：templates/ 或 apps/ 下的项目目录名（如 uniapp、vue-h5、vue-pc），缺省时交互选择
+ *   - project：templates/ 或 apps/ 下的项目目录名（如 uniapp、vue-mobile、vue-pc），缺省时交互选择
  *   - name：组件名，支持子路径（如 subpackages/user/pages/info/components/pay-panel）
  * 模板差异（项目类型自动识别，见 scripts/utils.ts）：
  *   - uniapp：common.ts（含 ClassNames/StyleNames）+ .vue（virtualHost、<view> 根节点）
