@@ -13,7 +13,7 @@ const commands = [
 </script>
 
 <template>
-  <container :classes="{ body: 'flex flex-col items-center justify-center px-5 py-10' }">
+  <y-container :classes="{ body: 'flex flex-col items-center justify-center px-5 py-10' }">
     <image
       src="/static/logo.svg"
       class="h-16 w-16"
@@ -50,7 +50,7 @@ const commands = [
         </text>
       </view>
     </view>
-  </container>
+  </y-container>
 </template>
 
 <style scoped lang="scss">

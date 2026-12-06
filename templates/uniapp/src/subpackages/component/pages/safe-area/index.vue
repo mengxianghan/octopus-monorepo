@@ -2,7 +2,7 @@
 </script>
 
 <template>
-  <container :classes="{ body: 'px-4 py-4' }">
+  <y-container :classes="{ body: 'px-4 py-4' }">
     <view class="mb-4 rounded-lg bg-white p-4">
       <view class="text-sm text-gray-900 font-medium">
         SafeArea
@@ -19,7 +19,7 @@
         position="top"（刘海 / 灵动岛）
       </view>
       <view class="overflow-hidden rounded border border-gray-200 border-solid">
-        <safe-area
+        <y-safe-area
           position="top"
           :classes="{ root: 'bg-blue-100' }"
         />
@@ -37,10 +37,10 @@
         <view class="bg-gray-50 px-3 py-2 text-xs text-gray-400">
           ↓ 蓝色区域即底部安全区占位高度
         </view>
-        <safe-area :classes="{ root: 'bg-blue-100' }" />
+        <y-safe-area :classes="{ root: 'bg-blue-100' }" />
       </view>
     </view>
-  </container>
+  </y-container>
 </template>
 
 <style scoped lang="scss">

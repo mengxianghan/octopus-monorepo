@@ -1,4 +1,4 @@
-import type { Numeric } from './isNumeric'
+import type { Numeric } from './is-numeric'
 
 export class ResponseError extends Error {
   code: Numeric

@@ -82,7 +82,7 @@
     "autoscan": true,
     "custom": {
       "^wd-(.*)": "@wot-ui/ui/components/wd-$1/wd-$1.vue",
-      "^(container|fixed|list|modal|nav-bar|safe-area)$": "@octopus/components/uniapp/$1/$1.vue"
+      "^y-(container|fixed|list|modal|nav-bar|safe-area)$": "@octopus/components/uniapp/$1/$1.vue"
     }
   },
   "globalStyle": {

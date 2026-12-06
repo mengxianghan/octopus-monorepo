@@ -20,15 +20,15 @@ async function addTag() {
 </script>
 
 <template>
-  <container :classes="{ body: 'px-4 py-4' }">
-    <fixed
+  <y-container :classes="{ body: 'px-4 py-4' }">
+    <y-fixed
       v-if="showTop"
       position="top"
     >
       <view class="bg-primary px-4 py-2.5 text-center text-sm text-white">
         顶部固定工具条（position="top"，自动避开 H5 模拟导航栏）
       </view>
-    </fixed>
+    </y-fixed>
 
     <view class="mb-4 rounded-lg bg-white p-4">
       <view class="text-sm text-gray-900 font-medium">
@@ -105,7 +105,7 @@ async function addTag() {
       </view>
     </view>
 
-    <fixed
+    <y-fixed
       ref="bottomFixedRef"
       :placeholder="placeholder"
       :safe-area-inset-bottom="safeAreaInsetBottom"
@@ -136,8 +136,8 @@ async function addTag() {
           </view>
         </view>
       </view>
-    </fixed>
-  </container>
+    </y-fixed>
+  </y-container>
 </template>
 
 <style scoped lang="scss">

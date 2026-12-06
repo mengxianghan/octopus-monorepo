@@ -48,11 +48,11 @@ Git 提交遵循 conventional commits（commitlint + husky + lint-staged 在提�
 
 ### 分包：按模块组织，镜像主包结构
 
-`src/pages/` 只保留 tabBar 页面；其余页面按业务模块放入 `src/subpackages/<模块>/`，模块内目录结构镜像主包：`pages/`、`apis/`、`utils/`、`store/`、`constants/`（模块私有代码放子包，跨模块共享的先上提到主包对应目录；子包 store 不进主包桶文件）。路由与 meta 由 `src/router/index.ts` 合并 `pages` + `subPackages` 自动生成（详见 `../../.claude/rules/subpackage-conventions.md`）。
+`src/pages/` 只保留 tabBar 页面；其余页面按业务模块放入 `src/subpackages/<模块>/`，模块内目录结构镜像主包：`pages/`、`apis/`、`utils/`、`store/`、`constants/`（模块私有代码放子包，跨模块共享的先上提到主包对应目录；子包 store 不进主包桶文件）。路由与 meta 由 `src/router/index.ts` 合并 `pages` + `subPackages` 自动生成（详见 `../../.claude/rules/uniapp-conventions.md`）。
 
 ### 组件约定：组件的两文件结构
 
-共享组件已上提到 monorepo 的 `@octopus/components` 包（`packages/components/src/uniapp/<name>/`，源码分发，**不带前缀**，如 `container/container.vue`、`defineOptions.name: 'Container'`），通过 pages.json easycom `custom` 的显式枚举规则映射（新增共享组件需同步在枚举中追加名字），页面中以裸名标签使用（如 `<container>`）；`src/components/` 只放本模板私有的全局组件（`x-` 前缀，easycom `autoscan` 自动注册，根目录 `pnpm create:component uniapp <name>` 生成到这里），同样遵循固定两文件结构：
+共享组件已上提到 monorepo 的 `@octopus/components` 包（`packages/components/src/uniapp/<name>/`，源码分发，目录/文件名**不带前缀**，如 `container/container.vue`、`defineOptions.name: 'Container'`），通过 pages.json easycom `custom` 的显式枚举规则映射（`^y-(...)$`，新增共享组件需同步在枚举中追加名字），页面中以 `y-` 前缀标签使用（如 `<y-container>`）；`src/components/` 只放本模板私有的全局组件（`x-` 前缀，easycom `autoscan` 自动注册，根目录 `pnpm create:component uniapp <name>` 生成到这里），同样遵循固定两文件结构：
 
 ```
 src/components/x-foo/
@@ -60,7 +60,7 @@ src/components/x-foo/
   common.ts   # FooProps / defaultFooProps / FooEmits / FooSlots / FooInstance / FooClassNames / FooStyleNames 类型
 ```
 
-类名/样式透传对齐 antdv-next 语义化约定：`classes?: Partial<Record<XxxClassNames, string>>` 与 `styles?: Partial<Record<XxxStyleNames, CSSProperties>>`，两个语义键联合独立定义，组件内用 `@octopus/utils/uniapp` 的 `cn` / vue 的 `normalizeStyle` 合并（详见 `../../.claude/rules/component-conventions.md`）。
+类名/样式透传对齐 antdv-next 语义化约定：`classes?: Partial<Record<XxxClassNames, string>>` 与 `styles?: Partial<Record<XxxStyleNames, CSSProperties>>`，两个语义键联合独立定义，组件内用 `@octopus/utils/uniapp` 的 `cn` / vue 的 `normalizeStyle` 合并（详见 `../../.claude/rules/uniapp-conventions.md`）。
 
 组件通过 pages.json 的 easycom 注册（共享组件显式枚举映射 @octopus/components、`wd-*` 映射 Wot UI、src/components 走 autoscan），无需手动 import。
 
@@ -70,7 +70,7 @@ src/components/x-foo/
 
 ### HTTP 层：uni-vant-http + 业务错误码约定
 
-`src/utils/request.ts` 用 `createHttp` 创建命名实例（如 `basic`）。响应拦截器约定：后端返回体含 `resultStatus` / `message`，状态码在 `HTTP_CODE_IGNORES`（200、401）之外的请求会弹 toast 并抛出 `ResponseError`。401 被忽略是因为登录态处理由调用方/路由层负责。
+`src/utils/http.ts` 用 `createHttp` 创建命名实例（如 `basic`）。响应拦截器约定：后端返回体含 `resultStatus` / `message`，状态码在 `HTTP_CODE_IGNORES`（200、401）之外的请求会弹 toast 并抛出 `ResponseError`。401 被忽略是因为登录态处理由调用方/路由层负责。
 
 ### 状态持久化：Pinia store 手动同步 storage
 
@@ -89,5 +89,5 @@ src/components/x-foo/
 
 ### 其他
 
-- `src/utils/index.ts` 是工具函数的统一出口（除 `request`、`storage`、`emitter` 以命名/命名空间导出），新增工具时在对应分类文件中编写并从这里导出
+- `src/utils/index.ts` 是工具函数的统一出口（除 `http`、`storage`、`emitter` 以命名/命名空间导出），新增工具时在对应分类文件中编写并从这里导出
 - 小程序 CI 脚本（`scripts/mp-weixin/`）通过 `miniprogram-ci` 调用微信开发者平台，私钥文件 `scripts/mp-weixin/private.<appid>.key` 不入库

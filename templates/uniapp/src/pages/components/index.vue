@@ -43,7 +43,7 @@ const entries = [
 </script>
 
 <template>
-  <container :classes="{ body: 'px-4 py-4' }">
+  <y-container :classes="{ body: 'px-4 py-4' }">
     <view class="mb-3 px-1 text-xs text-gray-400">
       @octopus/components/uniapp
     </view>
@@ -66,7 +66,7 @@ const entries = [
         <text class="iconify weui--arrow-outlined text-base text-gray-300" />
       </view>
     </view>
-  </container>
+  </y-container>
 </template>
 
 <style scoped lang="scss">

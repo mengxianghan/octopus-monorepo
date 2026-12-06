@@ -1,4 +1,4 @@
-import { EventBus } from './eventBus'
+import { EventBus } from './event-bus'
 
 export const createEventBus = () => new EventBus()
 

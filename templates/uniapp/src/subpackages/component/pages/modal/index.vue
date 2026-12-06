@@ -27,7 +27,7 @@ function beforeClose() {
 </script>
 
 <template>
-  <container :classes="{ body: 'px-4 py-4' }">
+  <y-container :classes="{ body: 'px-4 py-4' }">
     <view class="mb-4 rounded-lg bg-white p-4">
       <view class="text-sm text-gray-900 font-medium">
         Modal
@@ -96,7 +96,7 @@ function beforeClose() {
     </view>
 
     <!-- 声明式：v-model:show + 富文本内容 + 事件回显 -->
-    <modal
+    <y-modal
       v-model:show="basicShow"
       title="声明式弹窗"
       content="支持 <b>HTML</b> 字符串，通过 <span style='color:#1677ff'>rich-text</span> 渲染"
@@ -105,7 +105,7 @@ function beforeClose() {
     />
 
     <!-- beforeClose：点击确定 1s 后才允许关闭 -->
-    <modal
+    <y-modal
       v-model:show="asyncShow"
       title="异步拦截"
       content="点击确定，1 秒后才真正关闭"
@@ -113,7 +113,7 @@ function beforeClose() {
     />
 
     <!-- 自定义插槽 -->
-    <modal
+    <y-modal
       v-model:show="slotShow"
       @confirm="lastEvent = 'confirm（插槽）'"
       @cancel="lastEvent = 'cancel（插槽）'"
@@ -136,11 +136,11 @@ function beforeClose() {
           </view>
         </view>
       </template>
-    </modal>
+    </y-modal>
 
     <!-- 命令式弹窗载体 -->
-    <modal ref="imperativeRef" />
-  </container>
+    <y-modal ref="imperativeRef" />
+  </y-container>
 </template>
 
 <style scoped lang="scss">

@@ -8,7 +8,7 @@ const showLongContent = ref(false)
 </script>
 
 <template>
-  <container
+  <y-container
     :background-image="showBackground ? '/static/images/demo-banner.png' : undefined"
     :fixed-height="fixedHeight"
     :safe-area-bottom="safeAreaBottom"
@@ -106,7 +106,7 @@ const showLongContent = ref(false)
         footer 插槽：有 footer 时容器自动 flex 布局、footer 贴底
       </view>
     </template>
-  </container>
+  </y-container>
 </template>
 
 <style scoped lang="scss">

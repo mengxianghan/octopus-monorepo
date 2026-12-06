@@ -60,7 +60,7 @@ onReachBottom(() => {
 </script>
 
 <template>
-  <container :classes="{ body: 'px-4 py-4' }">
+  <y-container :classes="{ body: 'px-4 py-4' }">
     <view class="mb-4 rounded-lg bg-white p-4">
       <view class="text-sm text-gray-900 font-medium">
         List
@@ -77,7 +77,7 @@ onReachBottom(() => {
       </view>
     </view>
 
-    <list
+    <y-list
       ref="listRef"
       v-model:loading="loading"
       v-model:error="error"
@@ -99,8 +99,8 @@ onReachBottom(() => {
           — 已加载全部 {{ items.length }} 条（自定义 finished 插槽） —
         </view>
       </template>
-    </list>
-  </container>
+    </y-list>
+  </y-container>
 </template>
 
 <style scoped lang="scss">

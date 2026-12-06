@@ -1,19 +1,7 @@
 import type { OnAppReadyCallback } from '@/types/app'
 import { emitter } from '@octopus/utils'
 import { useAppStore } from '@/store/app'
-import { useUserStore } from '@/store/user'
-
-const EMIT_NAME = 'app:ready'
-
-export function onAppInit() {
-  const userStore = useUserStore()
-  emitter.emit(
-    EMIT_NAME,
-    {
-      isLogin: userStore.isLogin,
-    },
-  )
-}
+import { EMIT_NAME, onAppInit } from './on-app-init'
 
 export function onAppReady(callback: OnAppReadyCallback) {
   const appStore = useAppStore()

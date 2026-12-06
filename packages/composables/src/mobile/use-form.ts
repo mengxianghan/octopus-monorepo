@@ -1,6 +1,6 @@
 import type { FieldRule, FormInstance } from 'vant'
 import { ref } from 'vue'
-import { useResettableRef } from '../common/useResettableRef'
+import { useResettableRef } from '../common/use-resettable-ref'
 
 interface UseFormOptions<D, R> {
   formData: D

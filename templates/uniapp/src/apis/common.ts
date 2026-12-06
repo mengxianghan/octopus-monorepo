@@ -1,3 +1,3 @@
-import { request } from '@/utils'
+import { http } from '@/utils'
 
-export const getData = (params: unknown): Promise<unknown> => request.basic.get('/', params)
+export const getData = (params: unknown): Promise<unknown> => http.basic.get('/', params)

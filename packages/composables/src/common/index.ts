@@ -1,2 +1,2 @@
-export * from './useModal'
-export * from './useResettableRef'
+export * from './use-modal'
+export * from './use-resettable-ref'

@@ -1,27 +1,22 @@
 import { defineStore } from 'pinia'
+import { ref } from 'vue'
 
-interface Store {
-  complete: boolean
-}
+export const useAppStore = defineStore('app', () => {
+  const complete = ref(false)
 
-export const useAppStore = defineStore('app', {
-  state: (): Store => ({
-    complete: false,
-  }),
+  function init() {
+    return new Promise((resolve) => {
+      if (complete.value) {
+        resolve(true)
+      }
 
-  actions: {
-    init() {
-      return new Promise((resolve) => {
-        if (this.complete) {
-          resolve(true)
-        }
+      ;(async () => {
+        complete.value = true
 
-        ;(async () => {
-          this.complete = true
+        resolve(true)
+      })()
+    })
+  }
 
-          resolve(true)
-        })()
-      })
-    },
-  },
+  return { complete, init }
 })

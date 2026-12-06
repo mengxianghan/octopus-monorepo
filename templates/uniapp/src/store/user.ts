@@ -1,36 +1,32 @@
 import { defineStore } from 'pinia'
+import { computed, ref } from 'vue'
 import { STORAGE_TOKEN, STORAGE_USER_INFO } from '@/constants'
 import { storage } from '@/utils/storage'
 
-interface UserState {
-  token: string
-  userInfo: { username: string } | null
+interface UserInfo {
+  username: string
 }
 
-export const useUserStore = defineStore('user', {
-  state: (): UserState => ({
-    token: storage.getItem(STORAGE_TOKEN, ''),
-    userInfo: storage.getItem(STORAGE_USER_INFO, null),
-  }),
+export const useUserStore = defineStore('user', () => {
+  const token = ref<string>(storage.getItem(STORAGE_TOKEN, ''))
+  const userInfo = ref<UserInfo | null>(storage.getItem(STORAGE_USER_INFO, null))
 
-  getters: {
-    isLogin: state => !!state.token,
-  },
+  const isLogin = computed(() => !!token.value)
 
-  actions: {
-    logout() {
-      this.setUserInfo(null)
-      this.setToken('')
-    },
+  function setUserInfo(value: UserInfo | null) {
+    userInfo.value = value
+    storage.setItem(STORAGE_USER_INFO, value)
+  }
 
-    setUserInfo(userInfo: UserState['userInfo']) {
-      this.userInfo = userInfo
-      storage.setItem(STORAGE_USER_INFO, userInfo)
-    },
+  function setToken(value: string) {
+    token.value = value
+    storage.setItem(STORAGE_TOKEN, value)
+  }
 
-    setToken(token: string) {
-      this.token = token
-      storage.setItem(STORAGE_TOKEN, token)
-    },
-  },
+  function logout() {
+    setUserInfo(null)
+    setToken('')
+  }
+
+  return { token, userInfo, isLogin, setUserInfo, setToken, logout }
 })

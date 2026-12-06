@@ -9,14 +9,14 @@ const placeholder = ref(true)
 <template>
   <view>
     <!-- 页面级导航栏：本页 pages.json 配置了 navigationStyle: custom -->
-    <nav-bar
+    <y-nav-bar
       title="NavBar"
       :fixed="fixedTop"
       :placeholder="placeholder"
       @click-back="navigateBack"
     />
 
-    <container :classes="{ body: 'px-4 py-4' }">
+    <y-container :classes="{ body: 'px-4 py-4' }">
       <view class="mb-4 rounded-lg bg-white p-4">
         <view class="text-sm text-gray-900 font-medium">
           NavBar
@@ -61,7 +61,7 @@ const placeholder = ref(true)
         <view class="mb-2 text-sm text-gray-900 font-medium">
           插槽自定义（left / default / right）
         </view>
-        <nav-bar :fixed="false">
+        <y-nav-bar :fixed="false">
           <template #left>
             <view class="flex items-center text-xs text-gray-500">
               <text class="iconify weui--back-filled mr-1" />
@@ -74,14 +74,14 @@ const placeholder = ref(true)
           <template #right>
             <text class="iconify weui--more-filled text-lg text-gray-700" />
           </template>
-        </nav-bar>
+        </y-nav-bar>
       </view>
 
       <view class="mb-4 rounded-lg bg-white p-4">
         <view class="mb-2 text-sm text-gray-900 font-medium">
           backgroundImage 背景图
         </view>
-        <nav-bar
+        <y-nav-bar
           title="带背景图"
           :fixed="false"
           background-image="/static/images/demo-banner.png"
@@ -97,7 +97,7 @@ const placeholder = ref(true)
           左右内边距在小程序端自动避开胶囊按钮。
         </view>
       </view>
-    </container>
+    </y-container>
   </view>
 </template>
 
