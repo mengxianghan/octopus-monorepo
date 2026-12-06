@@ -4,9 +4,9 @@ import { ConfigProvider } from '@octopus/components/pc'
 
 <template>
   <a-style-provider layer>
-    <config-provider>
+    <ConfigProvider>
       <router-view />
-    </config-provider>
+    </ConfigProvider>
   </a-style-provider>
 </template>
 

@@ -1,13 +1,12 @@
-import type { ComponentResolver } from 'unplugin-vue-components'
 import type { PluginOption } from 'vite'
 import path from 'node:path'
 import process from 'node:process'
 import url from 'node:url'
 import { AntdvNextResolver } from '@antdv-next/auto-import-resolver'
+import { OctopusComponentResolver } from '@octopus/vite/resolver'
 import vue from '@vitejs/plugin-vue'
 import { visualizer } from 'rollup-plugin-visualizer'
 import AutoImport from 'unplugin-auto-import/vite'
-import { kebabCase } from 'unplugin-vue-components'
 import Components from 'unplugin-vue-components/vite'
 import { defineConfig } from 'vite'
 import Layouts from 'vite-plugin-vue-layouts-next'
@@ -16,25 +15,6 @@ import VueRouter from 'vue-router/vite'
 
 const __filename = url.fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-
-function CustomComponentResolver(): ComponentResolver {
-  return {
-    type: 'component',
-    resolve: (componentName: string) => {
-      if (componentName.startsWith('X')) {
-        const isApi = componentName.endsWith('Api')
-        const name = componentName.slice(1)
-        const apiName = componentName.slice(1, -3)
-
-        return {
-          name,
-          as: componentName,
-          from: `@/components/${kebabCase(isApi ? apiName : name)}`,
-        }
-      }
-    },
-  }
-}
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -58,7 +38,7 @@ export default defineConfig(({ mode }) => {
       AutoImport({
         dts: 'src/types/auto-imports.d.ts',
         resolvers: [
-          CustomComponentResolver(),
+          OctopusComponentResolver(),
         ],
         imports: [
           'vue',
@@ -71,7 +51,7 @@ export default defineConfig(({ mode }) => {
         dts: 'src/types/auto-components.d.ts',
         resolvers: [
           AntdvNextResolver(),
-          CustomComponentResolver(),
+          OctopusComponentResolver(),
         ],
       }),
       process.env.npm_lifecycle_event === 'report' && visualizer({

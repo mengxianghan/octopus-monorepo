@@ -15,6 +15,7 @@
     "test": "turbo run test",
     "clean": "turbo run clean && rm -rf node_modules",
     "create:component": "esno scripts/create-component.ts",
+    "create:package": "esno scripts/create-package.ts",
     "create:page": "esno scripts/create-page.ts",
     "create:project": "esno scripts/create-project.ts",
     "create:store": "esno scripts/create-store.ts",

@@ -444,6 +444,27 @@ importers:
         specifier: catalog:web
         version: 3.5.46(typescript@5.9.3)
 
+  packages/my-package:
+    devDependencies:
+      typescript:
+        specifier: catalog:dev
+        version: 5.9.3
+      vite:
+        specifier: catalog:web
+        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
+
+  packages/my-package-2:
+    devDependencies:
+      tsdown:
+        specifier: catalog:dev
+        version: 0.23.7(@volar/typescript@2.4.30(typescript@5.9.3))(@vue/language-core@3.3.14)(tsx@4.23.15)(typescript@5.9.3)(vue-tsc@3.3.14(typescript@5.9.3))
+      typescript:
+        specifier: catalog:dev
+        version: 5.9.3
+      vite:
+        specifier: catalog:web
+        version: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
+
   packages/tailwind:
     dependencies:
       '@iconify-json/lucide':
@@ -493,6 +514,19 @@ importers:
       '@types/lodash-es':
         specifier: catalog:dev
         version: 4.17.12
+      tsdown:
+        specifier: catalog:dev
+        version: 0.23.7(@volar/typescript@2.4.30(typescript@5.9.3))(@vue/language-core@3.3.14)(tsx@4.23.15)(typescript@5.9.3)(vue-tsc@3.3.14(typescript@5.9.3))
+      typescript:
+        specifier: catalog:dev
+        version: 5.9.3
+
+  packages/vite:
+    dependencies:
+      unplugin-vue-components:
+        specifier: catalog:web
+        version: 32.1.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.69.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.46(typescript@5.9.3))(webpack@5.113.0(esbuild@0.28.2))
+    devDependencies:
       tsdown:
         specifier: catalog:dev
         version: 0.23.7(@volar/typescript@2.4.30(typescript@5.9.3))(@vue/language-core@3.3.14)(tsx@4.23.15)(typescript@5.9.3)(vue-tsc@3.3.14(typescript@5.9.3))
@@ -643,7 +677,7 @@ importers:
         version: 4.1.3
       miniprogram-ci:
         specifier: catalog:uniapp
-        version: 2.1.31(eslint@10.16.0(jiti@1.21.7))
+        version: 2.1.31(eslint@10.16.0(jiti@2.7.0))
       nanoid:
         specifier: catalog:uniapp
         version: 3.3.11
@@ -680,6 +714,9 @@ importers:
 
   templates/vue-mobile:
     dependencies:
+      '@octopus/components':
+        specifier: workspace:*
+        version: link:../../packages/components
       '@octopus/composables':
         specifier: workspace:*
         version: link:../../packages/composables
@@ -729,6 +766,9 @@ importers:
       '@octopus/tailwind':
         specifier: workspace:*
         version: link:../../packages/tailwind
+      '@octopus/vite':
+        specifier: workspace:*
+        version: link:../../packages/vite
       '@types/node':
         specifier: catalog:web
         version: 26.6.11
@@ -829,6 +869,9 @@ importers:
       '@octopus/tailwind':
         specifier: workspace:*
         version: link:../../packages/tailwind
+      '@octopus/vite':
+        specifier: workspace:*
+        version: link:../../packages/vite
       '@thedutchcoder/postcss-rem-to-px':
         specifier: catalog:web
         version: 0.0.2(postcss@8.5.34)
@@ -12094,11 +12137,11 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/eslint-parser@7.22.10(@babel/core@7.21.4)(eslint@10.16.0(jiti@1.21.7))':
+  '@babel/eslint-parser@7.22.10(@babel/core@7.21.4)(eslint@10.16.0(jiti@2.7.0))':
     dependencies:
       '@babel/core': 7.21.4
       '@nicolo-ribaudo/eslint-scope-5-internals': 5.1.1-v1
-      eslint: 10.16.0(jiti@1.21.7)
+      eslint: 10.16.0(jiti@2.7.0)
       eslint-visitor-keys: 2.1.0
       semver: 6.3.2
 
@@ -15621,11 +15664,6 @@ snapshots:
       escape-string-regexp: 4.0.0
       eslint: 10.16.0(jiti@2.7.0)
       ignore: 7.0.17
-
-  '@eslint-community/eslint-utils@4.10.1(eslint@10.16.0(jiti@1.21.7))':
-    dependencies:
-      eslint: 10.16.0(jiti@1.21.7)
-      eslint-visitor-keys: 3.4.3
 
   '@eslint-community/eslint-utils@4.10.1(eslint@10.16.0(jiti@2.7.0))':
     dependencies:
@@ -20278,43 +20316,6 @@ snapshots:
 
   eslint-visitor-keys@5.0.1: {}
 
-  eslint@10.16.0(jiti@1.21.7):
-    dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.16.0(jiti@1.21.7))
-      '@eslint-community/regexpp': 4.12.4
-      '@eslint/config-array': 0.23.7
-      '@eslint/config-helpers': 0.7.0
-      '@eslint/core': 1.2.1
-      '@eslint/plugin-kit': 0.7.3
-      '@humanfs/node': 0.16.8
-      '@humanwhocodes/module-importer': 1.0.1
-      '@humanwhocodes/retry': 0.4.3
-      '@types/estree': 1.0.11
-      ajv: 6.15.0
-      cross-spawn: 7.1.2
-      debug: 4.4.3
-      escape-string-regexp: 4.0.0
-      eslint-scope: 9.1.2
-      eslint-visitor-keys: 5.0.1
-      espree: 11.2.0
-      esquery: 1.7.0
-      esutils: 2.0.3
-      fast-deep-equal: 3.1.3
-      file-entry-cache: 11.1.5
-      find-up: 5.0.0
-      glob-parent: 6.0.2
-      ignore: 5.3.2
-      imurmurhash: 0.1.4
-      is-glob: 4.0.3
-      json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.10
-      natural-compare: 1.4.0
-      optionator: 0.9.4
-    optionalDependencies:
-      jiti: 1.21.7
-    transitivePeerDependencies:
-      - supports-color
-
   eslint@10.16.0(jiti@2.7.0):
     dependencies:
       '@eslint-community/eslint-utils': 4.10.1(eslint@10.16.0(jiti@2.7.0))
@@ -22557,6 +22558,16 @@ snapshots:
       postcss: 8.5.34
     optional: true
 
+  minimizer-webpack-plugin@5.14.1(esbuild@0.28.2)(webpack@5.113.0(esbuild@0.28.2)):
+    dependencies:
+      jest-worker: 27.5.1
+      schema-utils: 4.8.5(webpack@5.113.0(esbuild@0.28.2))
+      terser: 5.51.4
+      webpack: 5.113.0(esbuild@0.28.2)
+    optionalDependencies:
+      esbuild: 0.28.2
+    optional: true
+
   minimizer-webpack-plugin@5.14.1(lightningcss@1.33.0)(postcss@8.5.34)(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.34)):
     dependencies:
       jest-worker: 27.5.1
@@ -22575,12 +22586,12 @@ snapshots:
 
   miniprogram-api-typings@4.1.3: {}
 
-  miniprogram-ci@2.1.31(eslint@10.16.0(jiti@1.21.7)):
+  miniprogram-ci@2.1.31(eslint@10.16.0(jiti@2.7.0)):
     dependencies:
       '@babel/code-frame': 7.22.10
       '@babel/compat-data': 7.22.9
       '@babel/core': 7.21.4
-      '@babel/eslint-parser': 7.22.10(@babel/core@7.21.4)(eslint@10.16.0(jiti@1.21.7))
+      '@babel/eslint-parser': 7.22.10(@babel/core@7.21.4)(eslint@10.16.0(jiti@2.7.0))
       '@babel/generator': 7.21.4
       '@babel/helper-annotate-as-pure': 7.22.5
       '@babel/helper-builder-binary-assignment-operator-visitor': 7.22.10
@@ -24255,6 +24266,16 @@ snapshots:
       webpack: 5.113.0(esbuild@0.28.2)(postcss@8.5.34)
     optional: true
 
+  schema-utils@4.8.5(webpack@5.113.0(esbuild@0.28.2)):
+    dependencies:
+      '@types/json-schema': 7.0.15
+      ajv: 8.20.0
+      ajv-formats: 3.0.1(ajv@8.20.0)
+      ajv-keywords: 5.1.0(ajv@8.20.0)
+    optionalDependencies:
+      webpack: 5.113.0(esbuild@0.28.2)
+    optional: true
+
   schema-utils@4.8.5(webpack@5.113.0(lightningcss@1.33.0)(postcss@8.5.34)):
     dependencies:
       '@types/json-schema': 7.0.15
@@ -25178,6 +25199,30 @@ snapshots:
       - vite
       - webpack
 
+  unplugin-vue-components@32.1.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.69.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(vue@3.5.46(typescript@5.9.3))(webpack@5.113.0(esbuild@0.28.2)):
+    dependencies:
+      chokidar: 5.0.0
+      local-pkg: 1.2.1
+      magic-string: 0.30.21
+      mlly: 1.8.2
+      obug: 2.2.1
+      picomatch: 4.0.7
+      tinyglobby: 0.2.17
+      unplugin: 3.7.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.69.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.113.0(esbuild@0.28.2))
+      unplugin-utils: 0.3.2
+      vue: 3.5.46(typescript@5.9.3)
+    transitivePeerDependencies:
+      - '@farmfe/core'
+      - '@rsbuild/core'
+      - '@rspack/core'
+      - bun-types-no-globals
+      - esbuild
+      - rolldown
+      - rollup
+      - unloader
+      - vite
+      - webpack
+
   unplugin@1.16.1:
     dependencies:
       acorn: 8.19.0
@@ -25202,6 +25247,19 @@ snapshots:
       rollup: 4.69.2
       vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
       webpack: 5.113.0(esbuild@0.28.2)(postcss@8.5.34)
+
+  unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.3.4)(rollup@4.69.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.113.0(esbuild@0.28.2)):
+    dependencies:
+      '@jridgewell/remapping': 2.3.5
+      '@rolldown/pluginutils': 1.1.1
+      picomatch: 4.0.7
+      webpack-virtual-modules: 0.6.2
+    optionalDependencies:
+      esbuild: 0.28.2
+      rolldown: 1.3.4
+      rollup: 4.69.2
+      vite: 8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(less@4.5.1)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1)
+      webpack: 5.113.0(esbuild@0.28.2)
 
   unquote@1.1.1: {}
 
@@ -25507,6 +25565,43 @@ snapshots:
   webpack-sources@3.7.1: {}
 
   webpack-virtual-modules@0.6.2: {}
+
+  webpack@5.113.0(esbuild@0.28.2):
+    dependencies:
+      '@types/estree': 1.0.11
+      '@types/json-schema': 7.0.15
+      '@webassemblyjs/ast': 1.14.1
+      '@webassemblyjs/wasm-edit': 1.14.1
+      '@webassemblyjs/wasm-parser': 1.14.1
+      browserslist: 4.29.6
+      chrome-trace-event: 1.0.4
+      enhanced-resolve: 5.27.1
+      events: 3.3.0
+      graceful-fs: 4.2.12
+      mime-db: 1.54.0
+      minimizer-webpack-plugin: 5.14.1(esbuild@0.28.2)(webpack@5.113.0(esbuild@0.28.2))
+      schema-utils: 4.8.5(webpack@5.113.0(esbuild@0.28.2))
+      tapable: 2.3.4
+      watchpack: 2.6.4
+      webpack-sources: 3.7.1
+    transitivePeerDependencies:
+      - '@minify-html/node'
+      - '@napi-rs/image'
+      - '@swc/core'
+      - '@swc/css'
+      - '@swc/html'
+      - clean-css
+      - cssnano
+      - csso
+      - esbuild
+      - html-minifier-terser
+      - imagemin
+      - lightningcss
+      - postcss
+      - sharp
+      - svgo
+      - uglify-js
+    optional: true
 
   webpack@5.113.0(esbuild@0.28.2)(postcss@8.5.34):
     dependencies:

@@ -1,12 +1,11 @@
-import type { ComponentResolver } from 'unplugin-vue-components'
 import path from 'node:path'
 import process from 'node:process'
 import url from 'node:url'
+import { OctopusComponentResolver, OctopusDirectiveResolver } from '@octopus/vite/resolver'
 import { VantResolver } from '@vant/auto-import-resolver'
 import vue from '@vitejs/plugin-vue'
 import { visualizer } from 'rollup-plugin-visualizer'
 import AutoImport from 'unplugin-auto-import/vite'
-import { kebabCase } from 'unplugin-vue-components'
 import Components from 'unplugin-vue-components/vite'
 import { defineConfig } from 'vite'
 import Layouts from 'vite-plugin-vue-layouts-next'
@@ -15,38 +14,6 @@ import VueRouter from 'vue-router/vite'
 
 const __filename = url.fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
-
-function CustomComponentResolver(): ComponentResolver {
-  return {
-    type: 'component',
-    resolve: (componentName: string) => {
-      if (componentName.startsWith('X')) {
-        const isApi = componentName.endsWith('Api')
-        const name = componentName.slice(1)
-        const apiName = componentName.slice(1, -3)
-
-        return {
-          name,
-          as: componentName,
-          from: `@/components/${kebabCase(isApi ? apiName : name)}`,
-        }
-      }
-    },
-  }
-}
-
-function CustomDirectiveResolver(): ComponentResolver {
-  return {
-    type: 'directive',
-    resolve: (directiveName: string) => {
-      return {
-        name: `v${directiveName}`,
-        as: `v${directiveName}`,
-        from: `@/directives/${kebabCase(directiveName)}`,
-      }
-    },
-  }
-}
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -68,7 +35,7 @@ export default defineConfig(({ mode }) => {
         dirs: [],
         resolvers: [
           VantResolver(),
-          CustomComponentResolver(),
+          OctopusComponentResolver(),
         ],
         imports: [
           'vue',
@@ -77,14 +44,16 @@ export default defineConfig(({ mode }) => {
         ],
       }),
       Components({
+        // 关闭默认目录扫描：src/components/ 全局组件统一经 CustomComponentResolver 以 X 前缀注册，避免无前缀用法并存
+        dirs: [],
         directives: true,
         dts: 'src/types/auto-components.d.ts',
         resolvers: [
           VantResolver({
             importStyle: false,
           }),
-          CustomComponentResolver(),
-          CustomDirectiveResolver(),
+          OctopusComponentResolver(),
+          OctopusDirectiveResolver(),
         ],
       }),
       process.env.npm_lifecycle_event === 'report' && visualizer({

@@ -4,7 +4,7 @@
 
 ## 组件规范
 
-新增组件（不管是全局组件还是私有组件）一律使用脚手架生成骨架（见公共规范「脚手架优先」），不要手写目录结构。
+新增组件（不管是全局组件还是私有组件）一律使用脚手架生成骨架（见公共规范「脚手架优先」），不要手写目录结构。vue 侧的 `X` 前缀使用侧约定、函数式 API（`useXxx` + Holder、appContext 兜底）等仅适用 vue 组件，uniapp 不适用（见 `vue-conventions.md`）。
 
 ### 组件的三种归属
 
@@ -46,6 +46,7 @@ src/components/x-foo/
   `XxxInstance`、`XxxClassNames`、`XxxStyleNames`、`XxxProps`、`defaultXxxProps`、`XxxSlots`、`XxxEmits`、`XxxContext`、`xxxContextKey`。
   不需要的类型（如无跨层级注入）可以省略，但不得在其他文件中重复定义这些类型。
 - 私有组件由脚手架生成同样的两文件结构；生成后如确实用不到 `common.ts`（无对外类型、无语义键）可删除简化为单文件，但生成必须走脚手架，不手写文件。
+- 两文件结构为 uniapp 模板专属；vue 模板（vue-mobile / vue-pc）为三文件结构（多一个 `index.ts` 桶文件），见 `vue-conventions.md`。
 
 ### 组件本体（x-foo.vue）
 
@@ -113,7 +114,7 @@ export interface XxxProps {
 
 - 模板私有全局组件通过 `src/pages.json` 的 easycom `autoscan` 自动注册：目录名与 `.vue` 文件名必须一致（`x-foo/x-foo.vue`），页面中**直接使用标签 `<x-foo />`，无需 import**；共享包组件经 easycom `custom` 枚举映射，以 `y-` 前缀标签使用（见「组件的三种归属」）。
 - 私有组件不在 autoscan 范围内，由使用方显式 `import`（别名 `@/pages/user/components/pay-panel.vue`）。
-- 模板中标签一律 kebab-case（ESLint `vue/component-name-in-template-casing` 强制），自定义事件名同样 kebab-case。
+- 模板中标签一律 kebab-case（easycom 与小程序端约束），自定义事件名同样 kebab-case。
 - 向页面外暴露组件实例类型时使用 `XxxInstance`（供 `ref` 标注）；跨层级共享状态用 `xxxContextKey` + `provide/inject`，不要透传 props。
 
 ### Slots
@@ -139,7 +140,7 @@ export interface XxxProps {
     (e: 'load-data'): void
   }
   ```
-- 事件名 kebab-case（ESLint `vue/custom-event-name-casing` 强制）；`v-model` 写法的事件名用 `update:xxx`。
+- 事件名 kebab-case（小程序端自定义事件名不支持大写字母）；`v-model` 写法的事件名用 `update:xxx`。
 - 回调型 props（如 `onConfirm?: () => void`、`beforeClose?: () => Promise<boolean>`）与事件并存时：对外通知用 emit，props 回调用于调用方需要拿到 Promise 结果的场景（参考 modal 组件的 `beforeClose`），两者职责不混用。
 - 组件内通过 `const emit = defineEmits<XxxEmits>()` 接收后调用，不要直接透传 props 里的 `onXxx` 函数。
 

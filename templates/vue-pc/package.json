@@ -34,6 +34,7 @@
   "devDependencies": {
     "@antdv-next/auto-import-resolver": "catalog:web",
     "@octopus/tailwind": "workspace:*",
+    "@octopus/vite": "workspace:*",
     "@thedutchcoder/postcss-rem-to-px": "catalog:web",
     "@types/node": "catalog:web",
     "@vitejs/plugin-vue": "catalog:web",

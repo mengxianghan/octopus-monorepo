@@ -2,7 +2,7 @@ import { execSync } from 'node:child_process'
 import process from 'node:process'
 import { consola } from 'consola'
 import fse from 'fs-extra'
-import { resolveProject } from './utils'
+import { confirmOverwrite, resolveProject } from './utils'
 
 /**
  * 页面脚手架（根目录执行）：
@@ -30,10 +30,8 @@ async function execute() {
   const relPath = filename.endsWith('.vue') ? `src/${filename}` : `src/${filename}/index.vue`
   const filePath = `${project.dir}/${relPath}`
 
-  if (fse.existsSync(filePath)) {
-    consola.error(`${relPath} 已存在`)
+  if (!await confirmOverwrite(relPath, filePath))
     return
-  }
 
   fse.ensureFileSync(filePath)
 

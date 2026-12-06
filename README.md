@@ -45,33 +45,66 @@ pnpm app <项目> <任务>         # 透传任意任务，如 pnpm app vue-pc ty
 根目录统一提供项目 / 页面 / 组件 / store 生成脚本，同时支持 vue（vue-mobile / vue-pc）与 uniapp 模板：
 
 ```bash
-pnpm create:project <template> <name>   # 项目（从 templates/<template> 拷贝到 apps/<name>）
-pnpm create:page <project> <name>       # 页面（uniapp 生成 <view> 骨架，vue 生成 <div>）
-pnpm create:component <project> <name>  # 组件
-pnpm create:store <project> <name>      # Pinia store（生成到 src/store/<name>.ts）
+pnpm create:project <template> <name>                  # 项目（从 templates/<template> 拷贝到 apps/<name>）
+pnpm create:package <name> [description] [--tsdown|--vite] [--example|--no-example]  # 共享包（packages/<name>，构建方式与示例页交互选择）
+pnpm create:page <project> <path>                      # 页面（uniapp 生成 <view> 骨架，vue 生成 <div>）
+pnpm create:component <project> <name> [--functional]  # 组件
+pnpm create:store <project> <path> [name]              # Pinia store
 
 # 示例
 pnpm create:project uniapp my-app
 pnpm create:page uniapp pages/user/index
-pnpm create:component vue-mobile components/x-card
-pnpm create:store uniapp module/cart
+pnpm create:component uniapp components/x-card
+pnpm create:component vue-pc components/user-card --functional
+pnpm create:store uniapp store/cart
 
 # 省略项目名时交互选择
 pnpm create:page pages/user/index
 ```
 
-项目类型自动识别：依赖中含 `@dcloudio/vite-plugin-uni` 的项目按 uniapp 模板生成，否则按 vue 模板生成；`name` 支持子路径。共享逻辑在 `scripts/utils.ts`。
+**组件**：
+
+- 项目内组件：uniapp 模板生成两文件（`common.ts` + `.vue`），vue 模板生成三文件（`index.ts` + `common.ts` + `.vue`）。
+- 共享包组件：项目名传 `components`，名称以端目录开头——`pnpm create:component components pc/user-card` → `packages/components/src/pc/user-card/`；端目录（`pc` / `mobile` / `uniapp`）决定组件类型，生成后自动登记端桶文件 `src/<端>/index.ts`。
+- vue 组件的函数式 API 是创建期选项：`--functional`（或 `-f`）追加 `functional.ts` 并以 `Object.assign` 挂载静态方法（`Xxx.confirm()` / `Xxx.useXxx()`）；`--no-functional` 跳过；缺省交互询问（默认否）。
+
+**Store**（`path` 相对 `src/`，始终决定落盘位置 `src/<path>.ts`）：
+
+- 单参数：路径末段即 store 名——`pnpm create:store uniapp store/cart` → `src/store/cart.ts`（`useCartStore` / id `'cart'`）。
+- 第二参数显式覆盖 store 名（不影响落盘位置）——`pnpm create:store demo pages/login user` → `src/pages/login.ts`（`useUserStore` / id `'user'`）。
+
+**通用行为**：
+
+- 项目类型自动识别：依赖中含 `@dcloudio/uni-*` 的项目按 uniapp 模板生成，否则按 vue 模板生成；`name` / `path` 支持子路径。
+- 目标已存在时交互询问是否覆盖（确认后目录型目标先清空再生成，保留 `node_modules`）。
+- 生成后自动执行 `eslint --fix`。共享逻辑在 `scripts/utils.ts`。
 
 ## 新增一个包
 
+用脚手架生成空共享包（均为 esm + cjs 双格式，产物扩展名 `.mjs` / `.cjs`，与 `packages/composables` 一致）：
+
 ```bash
-mkdir -p packages/utils && cd packages/utils
-pnpm init
-# 在 package.json 中设置 "name": "@octopus/utils"
-# 引用其他 workspace 包时使用 "workspace:*" 协议
+pnpm create:package <name> [description] [--tsdown | --vite] [--example | --no-example]
 ```
 
-然后在根目录执行 `pnpm install` 链接依赖。
+构建方式创建时交互选择（缺省 tsdown），也可用标志直接指定：
+
+| 预设 | 构建 | dts |
+| --- | --- | --- |
+| `tsdown`（默认） | `tsdown`（与 `packages/utils`、`packages/vite` 同款配置） | tsdown 生成（`.d.mts` / `.d.cts`） |
+| `vite` | vite lib 模式（`vite.config.ts`） | `tsc --emitDeclarationOnly` 生成（单份 `.d.ts`，import/require 共用） |
+
+**example 示例页是创建期选项**（交互询问，默认否；`--example` / `--no-example` 直接指定）：生成 `example/`（`index.html` + 入口，直接引用包源码、不参与构建产物）与 `"example": "vite example"` 脚本，以 `example/` 为根启动 vite dev server 预览——tsdown 没有 dev server 能力，示例页伺服统一由 vite 承担，与构建器选择无关（tsdown 预设仅在生成 example 时才引入 vite 依赖）。
+
+生成内容：`package.json`（exports 双格式映射 + `dev`/`build` 脚本，依赖走 catalog）、构建配置（`tsdown.config.ts` 或 `vite.config.ts`）、`tsconfig.json`、`src/index.ts`（选择 example 时另含 `example/` 示例页）。新增子路径导出时在构建配置的入口与 `package.json` 的 `exports` 同步追加。
+
+生成后：
+
+```bash
+pnpm install                                # 链接 workspace 依赖
+# 消费方 package.json 添加 "@octopus/<name>": "workspace:*"（引用其他 workspace 包一律用 workspace:* 协议）
+pnpm --filter @octopus/<name> build         # 构建产物（模板消费 dist）
+```
 
 ## 依赖版本管理（catalog）
 

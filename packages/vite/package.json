@@ -1,0 +1,36 @@
+{
+  "name": "@octopus/vite",
+  "type": "module",
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.20.0",
+  "description": "智学前端共享 vite 构建工具（resolver / config / plugin，按子路径导出）",
+  "author": "",
+  "license": "ISC",
+  "keywords": [],
+  "exports": {
+    "./resolver": {
+      "import": {
+        "types": "./dist/resolver/index.d.mts",
+        "default": "./dist/resolver/index.mjs"
+      },
+      "require": {
+        "types": "./dist/resolver/index.d.cts",
+        "default": "./dist/resolver/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "tsdown --watch",
+    "build": "tsdown"
+  },
+  "dependencies": {
+    "unplugin-vue-components": "catalog:web"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:dev",
+    "typescript": "catalog:dev"
+  }
+}

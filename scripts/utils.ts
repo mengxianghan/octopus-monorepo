@@ -18,6 +18,21 @@ export interface ProjectInfo {
   /** 项目绝对路径 */
   dir: string
   flavor: ProjectFlavor
+  /** 交互选择时的展示文案（缺省为 `name（flavor）`） */
+  hint?: string
+}
+
+/** 共享组件包的端目录（pc/mobile 为 vue 组件，uniapp 为小程序组件） */
+export type SharedComponentScope = 'pc' | 'mobile' | 'uniapp'
+
+export const SHARED_COMPONENT_SCOPES: SharedComponentScope[] = ['pc', 'mobile', 'uniapp']
+
+/** 共享组件包（create:component 专用伪项目；flavor 为占位，实际由端目录决定） */
+export const SHARED_COMPONENTS_PROJECT: ProjectInfo = {
+  name: 'components',
+  dir: path.join(ROOT_DIR, 'packages/components'),
+  flavor: 'vue',
+  hint: 'components（共享组件包，组件名需以端目录开头：<pc|mobile|uniapp>/<name>）',
 }
 
 export function listProjects(): ProjectInfo[] {
@@ -49,8 +64,8 @@ export function listProjects(): ProjectInfo[] {
  * - 否则全部参数视为业务参数（兼容 pnpm create:xxx <name>），交互选择项目
  * 返回 undefined 表示解析失败（已打印错误）
  */
-export async function resolveProject(argv: string[]): Promise<{ project: ProjectInfo, args: string[] } | undefined> {
-  const projects = listProjects()
+export async function resolveProject(argv: string[], options: { extraProjects?: ProjectInfo[] } = {}): Promise<{ project: ProjectInfo, args: string[] } | undefined> {
+  const projects = [...listProjects(), ...(options.extraProjects ?? [])]
   if (!projects.length) {
     consola.error('未在 templates/ 或 apps/ 下找到可用项目')
     return undefined
@@ -67,7 +82,7 @@ export async function resolveProject(argv: string[]): Promise<{ project: Project
   if (!projectName) {
     projectName = await consola.prompt('请选择目标项目：', {
       type: 'select',
-      options: projects.map(p => ({ label: `${p.name}（${p.flavor}）`, value: p.name })),
+      options: projects.map(p => ({ label: p.hint ?? `${p.name}（${p.flavor}）`, value: p.name })),
     })
   }
 
@@ -78,4 +93,32 @@ export async function resolveProject(argv: string[]): Promise<{ project: Project
   }
 
   return { project, args }
+}
+
+/**
+ * 目标已存在时交互确认是否覆盖（创建类脚手架共用）：
+ * - 不存在：直接返回 true
+ * - 存在：询问是否覆盖；确认时若为目录则先清空（保留 node_modules，避免共享包覆盖后 workspace 链接失效），
+ *   取消时打印提示并返回 false
+ */
+export async function confirmOverwrite(relPath: string, targetPath: string, options: { dir?: boolean } = {}): Promise<boolean> {
+  if (!fse.existsSync(targetPath))
+    return true
+
+  const overwrite = await consola.prompt(`${relPath} 已存在，是否覆盖？`, {
+    type: 'confirm',
+    initial: false,
+  })
+  if (!overwrite) {
+    consola.info('已取消创建')
+    return false
+  }
+  if (options.dir) {
+    for (const entry of fse.readdirSync(targetPath)) {
+      if (entry === 'node_modules')
+        continue
+      fse.removeSync(path.join(targetPath, entry))
+    }
+  }
+  return true
 }

@@ -3,7 +3,8 @@ import type { ThemeConfig } from 'antdv-next'
 import type { ConfigProviderProps, ConfigProviderSlots } from './common'
 import { getPropertyValue } from '@octopus/utils'
 import zhCN from 'antdv-next/locale/zh_CN'
-import { ref } from 'vue'
+import { getCurrentInstance, ref } from 'vue'
+import { setAppContext } from '../../common/app-context'
 import { defaultConfigProviderProps } from './common'
 
 defineOptions({
@@ -16,6 +17,11 @@ withDefaults(
 )
 
 defineSlots<ConfigProviderSlots>()
+
+// 捕获应用 AppContext，供脱离组件树的函数式 API（showXxx 静态调用）兜底使用
+const instance = getCurrentInstance()
+if (instance)
+  setAppContext(instance.appContext)
 
 const themeConfig = ref<ThemeConfig>({
   token: {

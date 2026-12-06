@@ -15,6 +15,7 @@
     "type-check": "vue-tsc -b --noEmit"
   },
   "dependencies": {
+    "@octopus/components": "workspace:*",
     "@octopus/composables": "workspace:*",
     "@octopus/utils": "workspace:*",
     "@types/lodash-es": "catalog:dev",
@@ -33,6 +34,7 @@
   },
   "devDependencies": {
     "@octopus/tailwind": "workspace:*",
+    "@octopus/vite": "workspace:*",
     "@types/node": "catalog:web",
     "@vant/auto-import-resolver": "catalog:web",
     "@vitejs/plugin-vue": "catalog:web",

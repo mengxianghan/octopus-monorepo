@@ -10,12 +10,15 @@
 - 新增**页面 / 组件 / store** 一律使用脚手架生成骨架，**不手写文件**。脚手架在 monorepo 根目录，执行：
 
   ```bash
-  pnpm create:page <项目名> <name>       # 页面
-  pnpm create:component <项目名> <name>  # 组件
-  pnpm create:store <项目名> <name>      # store
+  pnpm create:package <name> [description] [--tsdown|--vite] [--example|--no-example]  # 共享包（packages/<name>，构建方式交互选择缺省 tsdown，example 示例页交互选择缺省否）
+  pnpm create:page <项目名> <path>                      # 页面
+  pnpm create:component <项目名> <name> [--functional]  # 组件
+  pnpm create:store <项目名> <path> [name]              # store
   ```
 
-  第一个参数为目标项目名（`uniapp` / `vue-mobile` / `vue-pc`，即 `templates/` 或 `apps/` 下的目录名）。
+  项目类命令第一个参数为目标项目名（`uniapp` / `vue-mobile` / `vue-pc`，即 `templates/` 或 `apps/` 下的目录名）；`path` / `name` 均相对 `src/`、支持子路径。各命令详细语义见对应章节（组件见各模板规范，store 见「Store 通用规则」），使用方式与示例同步维护在根 `README.md`「代码脚手架」。
+- **共享包组件**同样走脚手架：项目名传 `components`，组件名以端目录开头（`pc` / `mobile` / `uniapp`），如 `pnpm create:component components pc/user-card` → `packages/components/src/pc/user-card/`；端目录决定组件类型（`pc` / `mobile` → vue 结构，`uniapp` → 两文件结构），生成后自动登记端桶文件 `src/<端>/index.ts`（uniapp 端只导出 `common` 类型，组件经 easycom 引用）。包内代码禁止 `@/` 别名与包名自引用（`getAppContext` 等包内模块用相对路径引入，脚手架已处理）。
+- 目标已存在时脚手架会交互询问是否覆盖（确认后目录型目标先清空再生成，保留 `node_modules`），各创建命令行为一致。
 - 脚手架生成后自动执行 `eslint --fix`；提交前需通过 `pnpm lint` 与 `pnpm type-check`。
 
 ## 文件命名：统一 kebab-case
@@ -30,7 +33,7 @@
 ## Vue SFC 写法
 
 - 始终使用 `<script setup lang="ts">` + `<style scoped lang="scss">`。
-- 模板中组件标签与自定义事件名一律 kebab-case。
+- 模板中组件标签与自定义事件名的大小写各模板不同：uniapp 一律 kebab-case（easycom 与小程序端约束，见 `uniapp-conventions.md`）；vue 模板组件标签 PascalCase、自定义事件 camelCase（`@antfu/eslint-config` 预设默认强制，见 `vue-conventions.md`）。
 
 ## utils 组织：一个方法一个文件
 
@@ -58,9 +61,10 @@
   ```
 
   state → `ref`、getters → `computed`、actions → 普通函数。注意：setup 风格没有 `$reset()`，需要重置能力时在 store 内自己暴露一个 `reset()` 函数。
-- store 为扁平单文件 `src/store/<name>.ts`，不建目录；支持子路径传参（如 `pnpm create:store <项目名> module/foo` → `src/store/module/foo.ts`）。
-- 命名由脚手架自动转换：导出函数 `use<UpperCamel>Store`（如 `useUserStore`）；store id camelCase、与文件名一致（如 `defineStore('userCard', ...)`），全局唯一，重名会导致状态串库。
-- 每个 store 文件必须在 `src/store/index.ts` 桶文件中导出（`export { useUserCardStore } from './user-card'`）；业务代码统一从桶文件引入（`import { useUserCardStore } from '@/store'`），不直接深入单文件路径。
+- store 为扁平单文件 `src/store/<name>.ts`，不建目录；脚手架 path 参数**相对 `src/`**、始终决定落盘位置（`src/<path>.ts`，容忍 `.ts` 后缀），不默认补 `store/` 前缀（如 `pnpm create:store <项目名> store/user` → `src/store/user.ts`；uniapp 子包私有 store 传 `subpackages/<模块>/store/<name>`）。
+- **页面级 store**：仅单个页面使用的 store 放页面目录内（如 `pnpm create:store <项目名> pages/login` → `src/pages/login.ts`），不注册 `src/store/index.ts` 桶文件，由页面就近显式 import。
+- 命名由脚手架自动转换：导出函数 `use<UpperCamel>Store`（如 `useUserStore`）；store id camelCase，全局唯一，重名会导致状态串库（同页面/同应用内不要创建同名 store）。store 名缺省取路径末段，**可用第二参数显式覆盖（不影响落盘位置）**：`pnpm create:store <项目名> pages/login user` → `src/pages/login.ts`（`useUserStore` / id `'user'`）。
+- 全局共享的 store 必须在 `src/store/index.ts` 桶文件中导出（`export { useUserCardStore } from './user-card'`）；业务代码统一从桶文件引入（`import { useUserCardStore } from '@/store'`），不直接深入单文件路径。页面级 store 与 uniapp 子包私有 store 例外，不注册桶文件、就近显式 import。
 - **状态持久化**：不使用持久化插件（无 pinia-plugin-persistedstate），需要持久化的字段手动读写 `storage`（`@/utils` 导出）：
   - state 初始值从 storage 恢复：`const token = ref(storage.getItem(STORAGE_TOKEN, ''))`
   - 变更后同步写回：`storage.setItem(STORAGE_USER_INFO, userInfo)`
