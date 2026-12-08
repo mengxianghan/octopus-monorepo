@@ -1,19 +1,21 @@
-import process from 'node:process'
 import { defineConfig } from 'tsdown'
 
 export default defineConfig({
-  entry: {
-    'index': 'src/common/index.ts',
-    'mobile/index': 'src/mobile/index.ts',
-    'pc/index': 'src/pc/index.ts',
-    'uniapp/index': 'src/uniapp/index.ts',
-  },
-  outDir: './dist',
-  // watch 模式不清空 dist，避免与并行启动的 vite 依赖扫描产生竞态；正式 build 仍全量清理
-  clean: !process.argv.includes('--watch'),
+  entry: [
+    'src/index.ts',
+    'src/common/index.ts',
+    'src/mobile/index.ts',
+    'src/pc/index.ts',
+    'src/uniapp/index.ts',
+    'src/web/index.ts',
+  ],
+  outDir: 'dist',
+  clean: true,
+  fixedExtension: false,
   minify: false,
+  splitting: true,
   sourcemap: true,
-  format: ['esm', 'cjs'],
+  format: ['esm'],
   dts: true,
   tsconfig: './tsconfig.json',
 })

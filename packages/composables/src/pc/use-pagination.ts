@@ -1,10 +1,13 @@
-import { reactive, ref } from 'vue'
+import type { SizeType } from 'antdv-next'
+import type { Ref } from 'vue'
+import { ref } from 'vue'
+import { useResettableReactive } from '../common/use-resettable-reactive'
 
 export interface Pagination {
   current: number
   pageSize: number
   total: number
-  size: 'default' | 'small'
+  size: Exclude<SizeType, undefined>
   showTotal: ((total: number) => string)
   showSizeChanger: boolean
   pageSizeOptions: string[]
@@ -28,19 +31,20 @@ export function usePagination<
   const loading = ref(false)
   const finish = ref(false)
   const error = ref(false)
-  const pagination = reactive<Pagination>({
+  const [pagination, resetPaginationState] = useResettableReactive<Pagination>({
     current: 1,
     pageSize: 20,
     total: 0,
-    size: 'default',
+    size: 'middle',
     showTotal: total => `共 ${total} 条数据`,
     showSizeChanger: true,
     pageSizeOptions: ['10', '20', '50', '100'],
     hideOnSinglePage: true,
     ...(options?.pagination || {}),
   })
-  const searchFormData = ref<S>(options?.searchFormData || {} as S)
-  const listData = ref<D[]>(options?.listData || [])
+  // 显式标注 Ref 类型，避免 d.ts 生成器对泛型回退表达式推断出非法类型
+  const searchFormData: Ref<S> = ref(options?.searchFormData || {} as S)
+  const listData: Ref<D[]> = ref(options?.listData || [])
 
   function loadStart() {
     error.value = false
@@ -65,15 +69,16 @@ export function usePagination<
   }
 
   function resetPagination() {
-    pagination.current = 1
-    pagination.total = 0
+    resetPaginationState()
     listData.value = []
   }
 
   function refreshPagination(count: number = 1) {
     const { total, current, pageSize } = pagination
     const totalPage = Math.ceil((total - count) / pageSize)
-    pagination.current = current > totalPage ? totalPage : current
+    pagination.current = current > totalPage
+      ? totalPage
+      : current
   }
 
   return {

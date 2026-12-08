@@ -57,6 +57,17 @@
           }
         }
       ]
+    },
+    {
+      "root": "subpackages/user",
+      "pages": [
+        {
+          "path": "pages/login/index",
+          "style": {
+            "navigationBarTitleText": "登录"
+          }
+        }
+      ]
     }
   ],
   "tabBar": {

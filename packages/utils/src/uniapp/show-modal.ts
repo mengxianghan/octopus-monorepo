@@ -8,7 +8,9 @@ export function setShowModalDefaults(defaults: Partial<UniApp.ShowModalOptions>)
 
 /** 模态弹窗：合并全局默认值，Promise 化返回（success 回调仍照常触发） */
 export function showModal(options: UniApp.ShowModalOptions | string): Promise<UniApp.ShowModalRes> {
-  const opts = typeof options === 'string' ? { content: options } : options
+  const opts = typeof options === 'string'
+    ? { content: options }
+    : options
   return new Promise((resolve) => {
     uni.showModal({
       ...modalDefaults,

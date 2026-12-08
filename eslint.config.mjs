@@ -43,4 +43,10 @@ export default antfu({
     // 不采用 antfu 预设强制的 pnpm settings（trustPolicy / shellEmulator 等）
     'pnpm/yaml-enforce-settings': 'off',
   },
+}, {
+  // uniapp 侧（小程序端）自定义事件名一律 kebab-case，见 .claude/rules/uniapp-conventions.md
+  files: ['templates/uniapp/**/*.vue', 'packages/components/src/uniapp/**/*.vue'],
+  rules: {
+    'vue/custom-event-name-casing': 'off',
+  },
 })

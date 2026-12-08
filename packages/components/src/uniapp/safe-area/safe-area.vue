@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CSSProperties } from 'vue'
 import type { SafeAreaProps } from './common'
-import { cn } from '@octopus/utils/uniapp'
+import { cn } from '@octopus/utils/uni'
 import { computed } from 'vue'
 import { defaultSafeAreaProps } from './common'
 
@@ -20,7 +20,9 @@ const props = withDefaults(
 const rootStyle = computed(() => {
   const style: CSSProperties = {}
 
-  style.height = props.position === 'top' ? 'env(safe-area-inset-top)' : 'env(safe-area-inset-bottom)'
+  style.height = props.position === 'top'
+    ? 'env(safe-area-inset-top)'
+    : 'env(safe-area-inset-bottom)'
 
   return style
 })

@@ -65,8 +65,16 @@ function isTextColor(value: string) {
 const customTwMerge = extendTailwindMerge({
   extend: {
     classGroups: {
-      'font-size': [{ text: [isFontSize] }],
-      'text-color': [{ text: [isTextColor] }],
+      'font-size': [
+        {
+          text: [isFontSize],
+        },
+      ],
+      'text-color': [
+        {
+          text: [isTextColor],
+        },
+      ],
     },
   },
 })

@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { ListEmits, ListProps, ListSlots } from './common'
 import { debounce } from '@octopus/utils'
-import { cn, getWindowInfo } from '@octopus/utils/uniapp'
+import { cn, getWindowInfo } from '@octopus/utils/uni'
 import { nextTick, onMounted, watch } from 'vue'
 import { defaultListProps } from './common'
 
@@ -91,7 +91,6 @@ defineExpose({
 
 <template>
   <view
-    class="list"
     :class="cn(
       'list',
       props.classes?.root,
@@ -107,8 +106,10 @@ defineExpose({
     </view>
     <template v-if="error">
       <view
-        class="list__error-text"
-        :class="props.classes?.errorText"
+        :class="cn(
+          'py-3 text-center text-xs leading-6 text-tertiary',
+          props.classes?.errorText,
+        )"
         @click="handleErrorText"
       >
         <slot name="error">
@@ -118,8 +119,10 @@ defineExpose({
     </template>
     <template v-if="finished">
       <view
-        class="list__finished-text"
-        :class="props.classes?.finishedText"
+        :class="cn(
+          'py-3 text-center text-xs leading-6 text-tertiary',
+          props.classes?.finishedText,
+        )"
       >
         <template v-if="useFinishedSlot">
           <slot name="finished">
@@ -133,8 +136,10 @@ defineExpose({
     </template>
     <template v-if="loading">
       <view
-        class="list__loading-text"
-        :class="props.classes?.loadingText"
+        :class="cn(
+          'py-3 text-center text-xs leading-6 text-tertiary',
+          props.classes?.loadingText,
+        )"
       >
         <slot name="loading">
           {{ loadingText }}
@@ -143,17 +148,3 @@ defineExpose({
     </template>
   </view>
 </template>
-
-<style lang="scss" scoped>
-.list {
-  &__loading-text,
-  &__finished-text,
-  &__error-text {
-    padding: 12px 0;
-    text-align: center;
-    line-height: 24px;
-    color: theme('textColor.tertiary');
-    font-size: 12px;
-  }
-}
-</style>

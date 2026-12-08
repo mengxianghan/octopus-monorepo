@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import { APP_TITLE } from '@/constants'
 
-const stack = ['Vue 3', 'Vite', 'TypeScript', 'Tailwind CSS', 'Pinia', 'vue-router', 'antdv-next']
+const stack = [
+  'Vue 3',
+  'Vite',
+  'TypeScript',
+  'Tailwind CSS',
+  'Pinia',
+  'vue-router',
+  'antdv-next',
+]
 
 const commands = [
   { cmd: 'pnpm app vue-pc dev', desc: '启动开发' },

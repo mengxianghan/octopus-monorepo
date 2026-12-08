@@ -2,45 +2,64 @@
   "name": "@octopus/components",
   "type": "module",
   "version": "1.0.0",
-  "description": "智学前端共享组件（源码分发；/mobile、/pc、/uniapp 子路径为平台专属）",
+  "packageManager": "pnpm@10.20.0",
+  "description": "智学前端共享 Vue 组件库（common 为默认入口，web/mobile/pc 走子路径构建分发，web 为 mobile/pc 通用组件；uniapp 为小程序组件，源码分发）",
   "author": "",
   "license": "ISC",
   "keywords": [],
   "exports": {
-    ".": "./src/common/index.ts",
-    "./mobile": "./src/mobile/index.ts",
-    "./pc": "./src/pc/index.ts",
+    ".": {
+      "types": "./dist/common/index.d.ts",
+      "import": "./dist/common/index.js"
+    },
+    "./web": {
+      "types": "./dist/web/index.d.ts",
+      "import": "./dist/web/index.js"
+    },
+    "./pc": {
+      "types": "./dist/pc/index.d.ts",
+      "import": "./dist/pc/index.js"
+    },
+    "./mobile": {
+      "types": "./dist/mobile/index.d.ts",
+      "import": "./dist/mobile/index.js"
+    },
     "./uniapp": "./src/uniapp/index.ts",
     "./uniapp/*": "./src/uniapp/*"
   },
-  "scripts": {},
+  "files": [
+    "dist",
+    "src/uniapp"
+  ],
+  "scripts": {
+    "dev": "tsdown --watch",
+    "build": "tsdown",
+    "type-check": "vue-tsc --noEmit"
+  },
   "peerDependencies": {
-    "@wot-ui/ui": "^2.2.0",
-    "antdv-next": "^1.0.0",
-    "vant": "^4.0.0",
-    "vue": ">=3.4.0"
+    "antdv-next": "^1.0.0"
   },
   "peerDependenciesMeta": {
-    "@wot-ui/ui": {
-      "optional": true
-    },
     "antdv-next": {
-      "optional": true
-    },
-    "vant": {
       "optional": true
     }
   },
   "dependencies": {
+    "@antdv-next/icons": "catalog:prod",
+    "@octopus/composables": "workspace:*",
     "@octopus/utils": "workspace:*",
-    "lodash-es": "catalog:prod"
+    "@tinymce/tinymce-vue": "catalog:prod",
+    "@vueuse/core": "catalog:prod",
+    "lodash-es": "catalog:prod",
+    "vue": "catalog:prod"
   },
   "devDependencies": {
+    "@tsdown/css": "catalog:dev",
     "@types/lodash-es": "catalog:dev",
-    "@wot-ui/ui": "catalog:uniapp",
-    "antdv-next": "catalog:web",
-    "typescript": "catalog:dev",
-    "vant": "catalog:web",
-    "vue": "catalog:web"
+    "antdv-next": "catalog:prod",
+    "tsdown": "catalog:dev",
+    "typescript": "catalog:packages",
+    "unplugin-vue": "catalog:dev",
+    "vue-tsc": "catalog:dev"
   }
 }

@@ -10,7 +10,10 @@ function log(result) {
     head: ['包名', '大小'],
   })
   for (const item of result.subPackageInfo.sort((a, b) => b.size - a.size)) {
-    packageTable.push([item.name, size(item.size)])
+    packageTable.push([
+      item.name,
+      size(item.size),
+    ])
   }
   console.table(packageTable.toString())
 
@@ -20,7 +23,11 @@ function log(result) {
       head: ['appid', '版本', '大小'],
     })
     for (const item of result.pluginInfo.sort((a, b) => b.size - a.size)) {
-      pluginTable.push([item.pluginProviderAppid, item.version, size(item.size)])
+      pluginTable.push([
+        item.pluginProviderAppid,
+        item.version,
+        size(item.size),
+      ])
     }
     console.table(pluginTable.toString())
   }

@@ -28,7 +28,9 @@ export function mapping<T extends MappingFieldNames<any>, E extends MappingExpan
     return result
 
   data.filter((item, index, array) => filter(item, index, array, path)).forEach((item, index, array) => {
-    let temp: Record<string, any> = keepOtherFields ? { ...item } : {}
+    let temp: Record<string, any> = keepOtherFields
+      ? { ...item }
+      : {}
     let record
     let filedValue
 
@@ -67,10 +69,17 @@ export function mapping<T extends MappingFieldNames<any>, E extends MappingExpan
         temp[fieldKey] = filedValue(item, index, array, [...path, item])
       }
       else {
-        temp[fieldKey] = typeof record !== 'undefined' && record !== '' ? record : ''
+        temp[fieldKey] = typeof record !== 'undefined' && record !== ''
+          ? record
+          : ''
       }
     }
-    temp = expand ? { ...temp, ...expand } : temp
+    temp = expand
+      ? {
+          ...temp,
+          ...expand,
+        }
+      : temp
 
     result.push(temp as MappedResultWithOthers<T, E, D>)
   })

@@ -6,6 +6,8 @@ export interface OctopusComponentResolverOptions {
   prefix?: string
   /** 组件所在目录的导入路径，默认 '@/components' */
   path?: string
+  /** 支持 XxxApi 后缀组件（<XUserApi> → @/components/user，导入名为 UserApi），默认 false */
+  api?: boolean
 }
 
 /**
@@ -13,18 +15,19 @@ export interface OctopusComponentResolverOptions {
  * 文件/目录命名不带前缀，前缀只在标签上（见 .claude/rules/vue-conventions.md「注册与使用」）
  */
 export function OctopusComponentResolver(options: OctopusComponentResolverOptions = {}): ComponentResolver {
-  const { prefix = 'X', path = '@/components' } = options
+  const { prefix = 'X', path = '@/components', api = false } = options
 
   return {
     type: 'component',
     resolve: (componentName: string) => {
       if (componentName.startsWith(prefix)) {
         const name = componentName.slice(prefix.length)
+        const dirName = api && name.endsWith('Api') ? name.slice(0, -3) : name
 
         return {
           name,
           as: componentName,
-          from: `${path}/${kebabCase(name)}`,
+          from: `${path}/${kebabCase(dirName)}`,
         }
       }
     },

@@ -16,7 +16,6 @@
   },
   "dependencies": {
     "@octopus/components": "workspace:*",
-    "@octopus/composables": "workspace:*",
     "@octopus/utils": "workspace:*",
     "@types/lodash-es": "catalog:dev",
     "@vueuse/core": "catalog:web",

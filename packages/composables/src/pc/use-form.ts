@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { useResettableRef } from '../common/use-resettable-ref'
 
 interface UseFormOptions<T, R> {
-  formData: T
+  formData?: T
   formRecord?: R
   formRules?: FormProps['rules']
 }
@@ -11,8 +11,8 @@ interface UseFormOptions<T, R> {
 export function useForm<
   T extends Record<string, any> = Record<string, any>,
   R extends Record<string, any> = Record<string, any>,
->(options: UseFormOptions<T, R>) {
-  const [formData, resetFormData] = useResettableRef<T>(options.formData)
+>(options: UseFormOptions<T, R> = {}) {
+  const [formData, resetFormData] = useResettableRef<T>(options.formData || {} as T)
   const formRecord = ref<R | null>(options?.formRecord || null)
   const formRules = ref<FormProps['rules']>(options?.formRules)
   const formLoading = ref(false)

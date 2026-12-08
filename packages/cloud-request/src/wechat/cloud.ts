@@ -62,7 +62,9 @@ export function createCloud(options: CreateCloudOptions): WechatCloud {
     const key = env ?? options.env
     let db = dbs.get(key)
     if (!db) {
-      db = env ? wx.cloud.database({ env }) : wx.cloud.database()
+      db = env
+        ? wx.cloud.database({ env })
+        : wx.cloud.database()
       dbs.set(key, db)
     }
     return db
@@ -73,12 +75,17 @@ export function createCloud(options: CreateCloudOptions): WechatCloud {
     get(_, prop) {
       const target = getDB() as unknown as Record<PropertyKey, unknown>
       const value = target[prop]
-      return typeof value === 'function' ? value.bind(target) : value
+      return typeof value === 'function'
+        ? value.bind(target)
+        : value
     },
   })
 
   async function callCloud<T = unknown>({ action, payload = {}, functionName = 'api', onSuccess }: CallCloudOptions): Promise<T> {
-    const res = await wx.cloud.callFunction({ name: functionName, data: { action, payload } })
+    const res = await wx.cloud.callFunction({
+      name: functionName,
+      data: { action, payload },
+    })
     const result = res.result as { ok?: boolean, data?: T, code?: string, message?: string }
     if (!result || result.ok !== true) {
       const err = new Error(result?.message || '网络异常，请稍后重试') as Error & { code?: string }

@@ -58,6 +58,7 @@
     "@dcloudio/uni-app-plus": "catalog:uniapp",
     "@dcloudio/uni-components": "catalog:uniapp",
     "@dcloudio/uni-h5": "catalog:uniapp",
+    "@dcloudio/uni-h5-vue": "catalog:uniapp",
     "@dcloudio/uni-mp-alipay": "catalog:uniapp",
     "@dcloudio/uni-mp-baidu": "catalog:uniapp",
     "@dcloudio/uni-mp-harmony": "catalog:uniapp",

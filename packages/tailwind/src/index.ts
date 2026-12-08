@@ -76,28 +76,6 @@ function semanticColor(name: string, base: string) {
   }
 }
 
-export interface HexToAlphaOptions {
-  /** color-mix 插值色彩空间（in <space>），默认 srgb */
-  space?: string
-  /** color-mix 的混合色，默认 transparent（即透明度效果） */
-  mixColor?: string
-}
-
-/**
- * 色值转 tailwind 函数颜色（供各端 tailwind.config 的 colors 使用）：
- * - color：CSS 变量名（'--color-xxx'）或 16 进制色值
- * 纯色输出 var(--xxx) / 原色值；/alpha 修饰时输出 color-mix
- * （tailwind v3 下 var() 字符串颜色不支持 alpha 修饰符，函数颜色是唯一单份定义且支持 alpha 的形式）
- */
-export function hexToAlpha(color: string, options?: HexToAlphaOptions) {
-  const { space = 'srgb', mixColor = 'transparent' } = options ?? {}
-  const ref = color.startsWith('--') ? `var(${color})` : color
-  return ({ opacityValue }: { opacityValue?: string }) =>
-    opacityValue === undefined
-      ? ref
-      : `color-mix(in ${space}, ${ref} ${Number((Number(opacityValue) * 100).toFixed(2))}%, ${mixColor})`
-}
-
 const preset = {
   theme: {
     extend: {
@@ -170,14 +148,20 @@ const preset = {
       },
       fontFamily: {
         // 价格数字字体
-        price: ['avenir-heavy', '"PingFang SC"', 'helvetica neue', 'arial', 'sans-serif'],
+        price: [
+          'avenir-heavy',
+          '"PingFang SC"',
+          'helvetica neue',
+          'arial',
+          'sans-serif',
+        ],
       },
     },
   },
   plugins: [
     sharedPlugin,
-    // 内置图标选择器（icon-[tdesign--xxx] / icon-[weui--xxx] / icon-[lucide--xxx] / icon-[tabler--xxx] / icon-[ri--xxx]），其他图标集由使用方自行追加 addIconSelectors
-    addIconSelectors(['tdesign', 'weui', 'lucide', 'tabler', 'ri']),
+    // tdesign 图标选择器内置（icon-[tdesign--xxx]），其他图标集由使用方自行追加 addIconSelectors
+    addIconSelectors(['tdesign']),
   ],
 } satisfies Partial<Config>
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CSSProperties } from 'vue'
 import type { FixedProps, FixedSlots } from './common'
-import { cn } from '@octopus/utils/uniapp'
+import { cn } from '@octopus/utils/uni'
 import { uniqueId } from 'lodash-es'
 import {
   computed,
@@ -29,7 +29,7 @@ defineSlots<FixedSlots>()
 
 const instance = getCurrentInstance()
 
-const id = ref(uniqueId('j-fixed-'))
+const id = ref(uniqueId('fixed-'))
 const height = ref<number>()
 
 const fixedStyle = computed(() => {
@@ -69,7 +69,9 @@ onMounted(() => {
 function calculateHeight() {
   nextTick(() => {
     uni.createSelectorQuery().in(instance).select(`.${id.value}`).boundingClientRect((res) => {
-      const node = Array.isArray(res) ? res[0] : res
+      const node = Array.isArray(res)
+        ? res[0]
+        : res
       height.value = node.height
     }).exec()
   })

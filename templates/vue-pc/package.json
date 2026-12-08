@@ -17,7 +17,6 @@
   "dependencies": {
     "@antdv-next/icons": "catalog:web",
     "@octopus/components": "workspace:*",
-    "@octopus/composables": "workspace:*",
     "@octopus/utils": "workspace:*",
     "@types/lodash-es": "catalog:dev",
     "antdv-next": "catalog:web",

@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import { APP_NAME } from '@/constants'
 
-const stack = ['Vue 3', 'Vite', 'TypeScript', 'Tailwind CSS', 'Pinia', 'uni-app', 'wot-ui']
+const stack = [
+  'Vue 3',
+  'Vite',
+  'TypeScript',
+  'Tailwind CSS',
+  'Pinia',
+  'uni-app',
+  'wot-ui',
+]
 
 const commands = [
   { cmd: 'pnpm app uniapp dev', desc: '启动开发' },

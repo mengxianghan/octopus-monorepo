@@ -1,6 +1,6 @@
 import type { HttpOptions } from 'xy-http'
+import { message } from '@octopus/components/pc'
 import { ResponseError } from '@octopus/utils'
-import { message } from 'antdv-next'
 import { createHttp } from 'xy-http'
 import { HTTP_CODE_IGNORE, URL_API_BASIC } from '@/constants'
 
@@ -11,14 +11,14 @@ const options: HttpOptions = {
     return request
   },
   interceptorResponse: (response) => {
-    const { code, message } = response.data
-    if (HTTP_CODE_IGNORE.includes(code)) {
+    const { code, message: msg } = response.data
+    if (!HTTP_CODE_IGNORE.includes(code)) {
       message.open({
         type: 'error',
         key: REQUEST_MESSAGE_KEY,
-        content: message,
+        content: msg,
       })
-      throw new ResponseError(message, code)
+      throw new ResponseError(msg, code)
     }
     return response
   },

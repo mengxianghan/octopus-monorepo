@@ -8,7 +8,6 @@ interface PaginationOptions {
   errorText?: string
 }
 
-/** 移动端加载更多分页（配合 vant List 的 loading/finished/error 语义） */
 export function usePagination<T>(options?: PaginationOptions) {
   const loading = ref(false)
   const loadingText = ref(options?.loadingText || '加载中...')

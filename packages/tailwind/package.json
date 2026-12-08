@@ -9,19 +9,14 @@
   "keywords": [],
   "exports": {
     ".": {
-      "import": {
-        "types": "./dist/index.d.mts",
-        "default": "./dist/index.mjs"
-      },
-      "require": {
-        "types": "./dist/index.d.cts",
-        "default": "./dist/index.cjs"
-      }
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
     }
   },
   "main": "dist/index.cjs",
-  "module": "dist/index.mjs",
-  "types": "dist/index.d.mts",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
   "files": [
     "dist"
   ],
@@ -30,16 +25,12 @@
     "build": "tsdown"
   },
   "dependencies": {
-    "@iconify-json/lucide": "catalog:dev",
-    "@iconify-json/ri": "catalog:dev",
-    "@iconify-json/tabler": "catalog:dev",
     "@iconify-json/tdesign": "catalog:dev",
-    "@iconify-json/weui": "catalog:dev",
     "@iconify/tailwind": "catalog:dev"
   },
   "devDependencies": {
     "tailwindcss": "catalog:dev",
     "tsdown": "catalog:dev",
-    "typescript": "catalog:dev"
+    "typescript": "catalog:packages"
   }
 }

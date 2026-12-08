@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ContainerProps, ContainerSlots } from './common'
-import { cn } from '@octopus/utils/uniapp'
+import { cn } from '@octopus/utils/uni'
 import { useSlots } from 'vue'
 import SafeArea from '../safe-area/safe-area.vue'
 import { defaultContainerProps } from './common'
@@ -73,7 +73,7 @@ const slots = useSlots()
     </view>
 
     <!-- 底部安全区占位 -->
-    <safe-area v-if="props.safeAreaBottom" />
+    <SafeArea v-if="props.safeAreaBottom" />
   </view>
 </template>
 

@@ -28,7 +28,7 @@ export const defaultContainerProps = {
 }
 
 export interface ContainerSlots {
-  default?: () => any
+  default?: () => void
   header?: (props: { backgroundImage?: string }) => void
-  footer?: () => any
+  footer?: () => void
 }

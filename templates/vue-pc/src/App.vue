@@ -3,11 +3,9 @@ import { ConfigProvider } from '@octopus/components/pc'
 </script>
 
 <template>
-  <a-style-provider layer>
-    <ConfigProvider>
-      <router-view />
-    </ConfigProvider>
-  </a-style-provider>
+  <ConfigProvider>
+    <router-view />
+  </ConfigProvider>
 </template>
 
 <style lang="scss">

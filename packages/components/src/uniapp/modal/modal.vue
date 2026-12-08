@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ModalEmits, ModalProps } from './common'
 import { callInterceptor, isEmpty } from '@octopus/utils'
-import { cn } from '@octopus/utils/uniapp'
+import { cn } from '@octopus/utils/uni'
 import WdPopup from '@wot-ui/ui/components/wd-popup/wd-popup.vue'
 import { computed, ref, useSlots } from 'vue'
 import { defaultModalProps } from './common'
@@ -81,7 +81,7 @@ defineExpose({
 </script>
 
 <template>
-  <wd-popup
+  <WdPopup
     v-model="show"
     :z-index="1000"
     :close-on-click-modal="false"
@@ -181,7 +181,7 @@ defineExpose({
         </template>
       </view>
     </view>
-  </wd-popup>
+  </WdPopup>
 </template>
 
 <style scoped>

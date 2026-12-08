@@ -73,7 +73,9 @@ export function createCloud(config: CloudEnvConfig): WebCloud {
     return login
   }
 
-  const ready: Promise<void> = config.ensureLogin === false ? Promise.resolve() : ensureLogin()
+  const ready: Promise<void> = config.ensureLogin === false
+    ? Promise.resolve()
+    : ensureLogin()
 
   /** db 代理等待的门槛：init（同步）+ 已发起的登录（auto 模式即 ready 本身；手动模式为消费方发起的 ensureLogin） */
   function gate(): Promise<void> {

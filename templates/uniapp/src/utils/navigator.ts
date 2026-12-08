@@ -63,3 +63,9 @@ export function navigateToComponentSafeArea() {
     path: '/subpackages/component/pages/safe-area/index',
   })
 }
+
+export function navigateToUserLogin() {
+  router.navigateTo({
+    path: '/subpackages/user/pages/login/index',
+  })
+}

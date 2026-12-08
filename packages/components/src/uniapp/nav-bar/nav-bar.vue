@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CSSProperties } from 'vue'
 import type { NavBarEmits, NavBarProps } from './common'
-import { cn, getMenuButtonBoundingClientRect, getWindowInfo } from '@octopus/utils/uniapp'
+import { cn, getMenuButtonBoundingClientRect, getWindowInfo } from '@octopus/utils/uni'
 import { computed, normalizeStyle, useSlots } from 'vue'
 import { defaultNavBarProps } from './common'
 
