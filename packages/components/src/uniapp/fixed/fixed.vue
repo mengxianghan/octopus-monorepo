@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CSSProperties } from 'vue'
 import type { FixedProps, FixedSlots } from './common'
-import { cn } from '@octopus/utils/uni'
+import { cn } from '@octopus/utils/uniapp'
 import { uniqueId } from 'lodash-es'
 import {
   computed,

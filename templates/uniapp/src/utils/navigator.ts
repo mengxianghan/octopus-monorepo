@@ -52,6 +52,18 @@ export function navigateToComponentList() {
   })
 }
 
+export function navigateToComponentListAutoFill() {
+  router.navigateTo({
+    path: '/subpackages/component/pages/list-auto-fill/index',
+  })
+}
+
+export function navigateToComponentListScrollView() {
+  router.navigateTo({
+    path: '/subpackages/component/pages/list-scroll-view/index',
+  })
+}
+
 export function navigateToComponentModal() {
   router.navigateTo({
     path: '/subpackages/component/pages/modal/index',

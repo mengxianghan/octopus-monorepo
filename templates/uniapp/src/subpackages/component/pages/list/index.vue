@@ -19,9 +19,11 @@ const finished = ref(false)
 const error = ref(false)
 const page = ref(0)
 const failedOnce = ref(false)
+const requestCount = ref(0)
 
 function loadData() {
   const nextPage = page.value + 1
+  requestCount.value += 1
   setTimeout(() => {
     // 第 3 页首次加载模拟失败，点击错误文案可重试
     if (nextPage === 3 && !failedOnce.value) {
@@ -49,11 +51,12 @@ function reset() {
   finished.value = false
   error.value = false
   failedOnce.value = false
+  requestCount.value = 0
   loading.value = true
   loadData()
 }
 
-// 页面滚动到底部时手动触发加载（scroll-view 场景则在其 scrolltolower 事件中调用）
+// 组件已通过底部哨兵自动监听加载，此处保留页面触底手动兜底
 onReachBottom(() => {
   listRef.value?.reachBottom()
 })
@@ -63,43 +66,47 @@ onReachBottom(() => {
   <y-container :classes="{ body: 'px-4 py-4' }">
     <view class="mb-4 rounded-lg bg-white p-4">
       <view class="text-sm text-gray-900 font-medium">
-        List
+        List · 基础分页与失败重试
       </view>
       <view class="mt-1 text-xs leading-5 text-gray-400">
-        滚动加载组件：共 {{ TOTAL_PAGES }} 页、每页 {{ PAGE_SIZE }} 条，模拟 600ms 请求；
-        第 3 页首次加载会模拟失败，点击错误文案重试。滚动到页面底部触发加载。
+        无需传 container，组件通过底部哨兵自动感知页面滚动；共 {{ TOTAL_PAGES }} 页、每页 {{ PAGE_SIZE }} 条，模拟 600ms 请求，第 3 页首次加载会模拟失败，点击错误文案重试。
       </view>
-      <view
-        class="mt-2 text-xs text-primary"
-        @click="reset"
-      >
-        重置演示
+      <view class="mt-2 flex items-center justify-between">
+        <text class="text-xs text-gray-400">
+          已请求 {{ requestCount }} 次 · 共 {{ items.length }} 条
+        </text>
+        <view
+          class="text-xs text-primary"
+          @click="reset"
+        >
+          重置演示
+        </view>
       </view>
     </view>
 
-    <y-list
-      ref="listRef"
-      v-model:loading="loading"
-      v-model:error="error"
-      :finished="finished"
-      :load-data="loadData"
-      container=".demo-list"
-      :classes="{ root: 'demo-list' }"
-      use-finished-slot
-    >
-      <view
-        v-for="item in items"
-        :key="item.id"
-        class="mb-2 rounded-lg bg-white px-4 py-3.5 text-sm text-gray-700"
+    <view class="rounded-lg bg-white p-3">
+      <y-list
+        ref="listRef"
+        v-model:loading="loading"
+        v-model:error="error"
+        :finished="finished"
+        :load-data="loadData"
+        use-finished-slot
       >
-        {{ item.title }}
-      </view>
-      <template #finished>
-        <view class="py-3 text-center text-xs text-gray-300">
-          — 已加载全部 {{ items.length }} 条（自定义 finished 插槽） —
+        <view
+          v-for="item in items"
+          :key="item.id"
+          class="mb-2 rounded-lg bg-gray-50 px-4 py-3.5 text-sm text-gray-700"
+        >
+          {{ item.title }}
         </view>
-      </template>
-    </y-list>
+        <template #finished>
+          <view class="py-3 text-center text-xs text-gray-300">
+            — 已加载全部 {{ items.length }} 条（自定义 finished 插槽） —
+          </view>
+        </template>
+      </y-list>
+    </view>
   </y-container>
 </template>
 

@@ -160,7 +160,7 @@ const preset = {
   },
   plugins: [
     sharedPlugin,
-    // tdesign 图标选择器内置（icon-[tdesign--xxx]），其他图标集由使用方自行追加 addIconSelectors
+    // tdesign 图标选择器内置（iconify tdesign--xxx），其他图标集由使用方自行追加 addIconSelectors
     addIconSelectors(['tdesign']),
   ],
 } satisfies Partial<Config>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CSSProperties } from 'vue'
 import type { NavBarEmits, NavBarProps } from './common'
-import { cn, getMenuButtonBoundingClientRect, getWindowInfo } from '@octopus/utils/uni'
+import { cn, getMenuButtonBoundingClientRect, getWindowInfo } from '@octopus/utils/uniapp'
 import { computed, normalizeStyle, useSlots } from 'vue'
 import { defaultNavBarProps } from './common'
 
@@ -141,8 +141,8 @@ function handleBack() {
                 <text
                   :class="cn(
                     'iconify text-2xl',
-                    pages.length > 1 && 'weui--back-filled',
-                    pages.length === 1 && 'weui--home-outlined',
+                    pages.length > 1 && 'tdesign--chevron-left',
+                    pages.length === 1 && 'tdesign--home',
                   )"
                 />
                 <text class="size-8 absolute" />

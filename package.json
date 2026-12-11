@@ -1,5 +1,5 @@
 {
-  "name": "octopus-monorepo",
+  "name": "octopus",
   "type": "module",
   "private": true,
   "packageManager": "pnpm@10.20.0",

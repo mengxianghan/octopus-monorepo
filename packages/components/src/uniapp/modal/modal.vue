@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ModalEmits, ModalProps } from './common'
 import { callInterceptor, isEmpty } from '@octopus/utils'
-import { cn } from '@octopus/utils/uni'
+import { cn } from '@octopus/utils/uniapp'
 import WdPopup from '@wot-ui/ui/components/wd-popup/wd-popup.vue'
 import { computed, ref, useSlots } from 'vue'
 import { defaultModalProps } from './common'

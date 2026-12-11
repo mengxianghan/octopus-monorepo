@@ -8,6 +8,9 @@
     "paths": {
       "@vue/shared": ["./node_modules/@vue/shared"]
     },
+    "types": [
+      "@dcloudio/types"
+    ],
     "strict": true,
     "noEmit": true,
     "isolatedModules": true,

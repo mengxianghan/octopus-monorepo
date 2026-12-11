@@ -54,6 +54,7 @@
     "vue": "catalog:prod"
   },
   "devDependencies": {
+    "@dcloudio/types": "catalog:dev",
     "@tsdown/css": "catalog:dev",
     "@types/lodash-es": "catalog:dev",
     "antdv-next": "catalog:prod",

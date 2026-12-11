@@ -3,6 +3,8 @@ packages:
   - 'packages/*'
   - 'templates/*'
 
+catalog:
+  '@dcloudio/vue-cli-plugin-uni': 2.0.2-4060620250520001
 # catalog 使用规则：
 # 1. 公共依赖（web 和 uniapp 都用、版本一致）：dependencies → catalogs.prod，devDependencies → catalogs.dev
 # 2. 单侧独有或版本分裂的依赖：web 侧 → catalogs.web，uniapp 侧 → catalogs.uniapp
@@ -13,6 +15,7 @@ catalogs:
     '@antfu/eslint-config': ^9.2.0
     '@commitlint/cli': ^21.2.1
     '@commitlint/config-conventional': ^21.2.0
+    '@dcloudio/types': ^3.4.32
     '@iconify-json/lucide': ^1.2.0
     '@iconify-json/ri': ^1.2.10
     '@iconify-json/tabler': ^1.2.0
@@ -22,8 +25,8 @@ catalogs:
     '@tsdown/css': ^0.23.8
     '@types/fs-extra': ^11.0.4
     '@types/lodash-es': ^4.17.12
-    cli-table3: ^0.6.5
     autoprefixer: ^10.5.4
+    cli-table3: ^0.6.5
     consola: ^3.4.2
     cspell: ^10.7.0
     eslint: ^10.8.0
@@ -41,6 +44,10 @@ catalogs:
     unplugin-vue: ^8.0.1
     vue-tsc: ^3.3.7
 
+  # 共享包构建工具链（统一 typescript 6.0.3，避免 pnpm peer 组合产生 vue/antdv 双实例）
+  packages:
+    typescript: 6.0.3
+
   # 公共 dependencies（web + uniapp 都用，版本一致）
   prod:
     '@antdv-next/icons': ^1.1.2
@@ -55,10 +62,6 @@ catalogs:
     vant: ^4.10.0
     vue: ^3.5.41
     xy-enum: ^2.1.2
-
-  # 共享包构建工具链（统一 typescript 6.0.3，避免 pnpm peer 组合产生 vue/antdv 双实例）
-  packages:
-    typescript: 6.0.3
 
   # uniapp 侧独有 + 被 @dcloudio 生态锁定的旧版本
   uniapp:
@@ -137,5 +140,3 @@ catalogs:
     vue-tsc: ^3.3.8
     xy-http: ^2.0.1
     xy-storage: ^4.0.0
-catalog:
-  '@dcloudio/vue-cli-plugin-uni': 2.0.2-4060620250520001

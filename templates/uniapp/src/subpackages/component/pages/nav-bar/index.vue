@@ -64,7 +64,7 @@ const placeholder = ref(true)
         <y-nav-bar :fixed="false">
           <template #left>
             <view class="flex items-center text-xs text-gray-500">
-              <text class="iconify weui--back-filled mr-1" />
+              <text class="iconify tdesign--chevron-left mr-1" />
               返回
             </view>
           </template>
@@ -72,7 +72,7 @@ const placeholder = ref(true)
             自定义标题
           </view>
           <template #right>
-            <text class="iconify weui--more-filled text-lg text-gray-700" />
+            <text class="iconify tdesign--more text-lg text-gray-700" />
           </template>
         </y-nav-bar>
       </view>

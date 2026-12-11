@@ -3,6 +3,8 @@ import {
   navigateToComponentContainer,
   navigateToComponentFixed,
   navigateToComponentList,
+  navigateToComponentListAutoFill,
+  navigateToComponentListScrollView,
   navigateToComponentModal,
   navigateToComponentNavBar,
   navigateToComponentSafeArea,
@@ -26,8 +28,18 @@ const entries = [
   },
   {
     name: 'List',
-    desc: '滚动加载：加载中 / 完成 / 失败重试',
+    desc: '滚动加载：页面滚动加载 / 完成 / 失败重试',
     onClick: navigateToComponentList,
+  },
+  {
+    name: 'ListAutoFill',
+    desc: '滚动加载：首屏内容不足一屏时自动续载',
+    onClick: navigateToComponentListAutoFill,
+  },
+  {
+    name: 'ListScrollView',
+    desc: '滚动加载：scroll-view 局部滚动容器（container）',
+    onClick: navigateToComponentListScrollView,
   },
   {
     name: 'Modal',
@@ -63,7 +75,7 @@ const entries = [
             {{ item.desc }}
           </view>
         </view>
-        <text class="iconify weui--arrow-outlined text-base text-gray-300" />
+        <text class="iconify tdesign--chevron-right text-base text-gray-300" />
       </view>
     </view>
   </y-container>

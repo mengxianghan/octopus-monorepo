@@ -71,6 +71,7 @@
     "@dcloudio/uni-mp-xhs": "catalog:uniapp",
     "@dcloudio/uni-quickapp-webview": "catalog:uniapp",
     "@octopus/components": "workspace:*",
+    "@octopus/composables": "workspace:*",
     "@octopus/utils": "workspace:*",
     "@uni-helper/axios-adapter": "catalog:uniapp",
     "@wot-ui/ui": "catalog:uniapp",

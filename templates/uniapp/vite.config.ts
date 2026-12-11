@@ -24,8 +24,8 @@ export default () => {
     resolve: {
       // uni 强制 preserveSymlinks:true，workspace 包 @octopus/utils 会被模板与
       // @octopus/components 两个解析根解析成两个模块实例（tailwind-merge/clsx 随之双份）；
-      // dedupe 强制从项目根解析统一为单实例（vite 对子路径导入同样生效）
-      dedupe: ['@octopus/utils'],
+      // dedupe 强制从项目根解析统一为单实例（vite 对子路径导入同样生效），vue 同步去重避免 composables 内生命周期失效
+      dedupe: ['@octopus/utils', '@octopus/composables', 'vue'],
     },
     css: {
       postcss: {

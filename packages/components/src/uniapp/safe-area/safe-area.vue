@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CSSProperties } from 'vue'
 import type { SafeAreaProps } from './common'
-import { cn } from '@octopus/utils/uni'
+import { cn } from '@octopus/utils/uniapp'
 import { computed } from 'vue'
 import { defaultSafeAreaProps } from './common'
 

@@ -80,7 +80,7 @@ src/components/x-foo/
 
 - Tailwind 经 `weapp-tailwindcss` 的 `UnifiedViteWeappTailwindcssPlugin` 编译到小程序；`tailwindcss-rem-to-px` 将 rem 转 px
 - preflight 仅在 H5 开启（`process.env.UNI_PLATFORM === 'h5'`），小程序全局样式注意不要依赖 preflight/标签选择器
-- 图标通过 `@iconify/tailwind` 以 `i-{tdesign|weui}-xxx` 类名内联
+- 图标通过 `@iconify/tailwind` 以 `iconify tdesign--xxx` 双类名内联（预设已内置 `@iconify-json/tdesign`；其他图标集需安装对应 `@iconify-json/*` 并在 `tailwind.config.ts` 中追加 `addIconSelectors`）
 
 ### 布局与目录别名
 

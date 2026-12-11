@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ContainerProps, ContainerSlots } from './common'
-import { cn } from '@octopus/utils/uni'
+import { cn } from '@octopus/utils/uniapp'
 import { useSlots } from 'vue'
 import SafeArea from '../safe-area/safe-area.vue'
 import { defaultContainerProps } from './common'

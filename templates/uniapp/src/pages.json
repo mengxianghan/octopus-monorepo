@@ -55,6 +55,18 @@
           "style": {
             "navigationBarTitleText": "SafeArea"
           }
+        },
+        {
+          "path": "pages/list-auto-fill/index",
+          "style": {
+            "navigationBarTitleText": "List 自动续载"
+          }
+        },
+        {
+          "path": "pages/list-scroll-view/index",
+          "style": {
+            "navigationBarTitleText": "List 局部滚动"
+          }
         }
       ]
     },

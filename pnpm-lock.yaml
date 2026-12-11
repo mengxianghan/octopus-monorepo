@@ -19,6 +19,9 @@ catalogs:
     '@commitlint/config-conventional':
       specifier: ^21.2.0
       version: 21.3.0
+    '@dcloudio/types':
+      specifier: ^3.4.32
+      version: 3.4.32
     '@iconify-json/tdesign':
       specifier: ^1.2.0
       version: 1.2.20
@@ -435,6 +438,9 @@ importers:
         specifier: catalog:prod
         version: 3.5.46(typescript@6.0.3)
     devDependencies:
+      '@dcloudio/types':
+        specifier: catalog:dev
+        version: 3.4.32
       '@tsdown/css':
         specifier: catalog:dev
         version: 0.23.9(jiti@2.7.0)(postcss@8.5.34)(sass@1.108.2)(tsdown@0.23.8)(tsx@4.23.15)(yaml@2.9.1)
@@ -469,6 +475,9 @@ importers:
         specifier: catalog:prod
         version: 3.5.46(typescript@6.0.3)
     devDependencies:
+      '@dcloudio/types':
+        specifier: catalog:dev
+        version: 3.4.32
       '@types/lodash-es':
         specifier: catalog:dev
         version: 4.17.12
@@ -601,6 +610,9 @@ importers:
       '@octopus/components':
         specifier: workspace:*
         version: link:../../packages/components
+      '@octopus/composables':
+        specifier: workspace:*
+        version: link:../../packages/composables
       '@octopus/utils':
         specifier: workspace:*
         version: link:../../packages/utils

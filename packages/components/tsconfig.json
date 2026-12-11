@@ -9,6 +9,9 @@
     "paths": {
       "@/*": ["./src/*"]
     },
+    "types": [
+      "@dcloudio/types"
+    ],
     "allowImportingTsExtensions": true,
     "strict": true,
     "noEmit": true,

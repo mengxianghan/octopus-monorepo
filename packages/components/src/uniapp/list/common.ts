@@ -17,7 +17,9 @@ export interface ListProps {
   immediateCheck?: boolean
   disabled?: boolean
   loadData: () => void
-  container: string
+  /** 可选局部滚动容器选择器（如 scroll-view）；不传则相对页面视口自动检测 */
+  container?: string
+  /** 触底预加载距离（px） */
   offset?: number
   classes?: Partial<Record<ListClassNames, string>>
   styles?: Partial<Record<ListStyleNames, CSSProperties>>
