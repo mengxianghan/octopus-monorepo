@@ -1,8 +1,8 @@
 <script lang="ts" setup>
 import type { ListEmits, ListProps, ListSlots } from './common'
 import { useIntersectionObserver } from '@octopus/composables/uniapp'
+import { uniqueId } from '@octopus/utils'
 import { cn, getWindowInfo } from '@octopus/utils/uniapp'
-import { uniqueId } from 'lodash-es'
 import { computed, getCurrentInstance, nextTick, onMounted, ref, watch } from 'vue'
 import { defaultListProps } from './common'
 
@@ -24,7 +24,7 @@ defineSlots<ListSlots>()
 
 const instance = getCurrentInstance()
 
-const sentinelId = uniqueId('list-')
+const sentinelId = uniqueId()
 const started = ref(props.immediateCheck)
 
 let requesting = false

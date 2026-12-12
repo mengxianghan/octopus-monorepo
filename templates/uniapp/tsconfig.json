@@ -6,11 +6,25 @@
       "esnext",
       "dom"
     ],
-    "baseUrl": ".",
     "moduleResolution": "bundler",
     "paths": {
       "@/*": [
         "./src/*"
+      ],
+      "@octopus/utils": [
+        "../../packages/utils/src/index.ts"
+      ],
+      "@octopus/utils/uniapp": [
+        "../../packages/utils/src/uniapp/index.ts"
+      ],
+      "@octopus/utils/uniapp/mqtt": [
+        "../../packages/utils/src/uniapp/mqtt.ts"
+      ],
+      "@octopus/composables/common": [
+        "../../packages/composables/src/common/index.ts"
+      ],
+      "@octopus/composables/uniapp": [
+        "../../packages/composables/src/uniapp/index.ts"
       ]
     },
     "types": [

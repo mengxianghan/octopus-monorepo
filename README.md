@@ -38,7 +38,7 @@ pnpm app <项目> <任务>         # 透传任意任务，如 pnpm app vue-pc ty
 | `@octopus/composables` | 共享 composables（useModal、useResettableRef）；平台相关 API 同名拆分：`@octopus/composables/mobile`（vant 版 useForm/usePagination）、`@octopus/composables/pc`（antdv-next 版） |
 | `@octopus/components` | 共享组件（**源码分发，不构建**）；子路径：`@octopus/components`（公共）、`/mobile`、`/pc`（config-provider）、`/uniapp`（container 等无前缀组件，经 uniapp 模板 pages.json easycom custom 显式枚举映射免 import 使用）；消费端需 tailwind content 覆盖包源码（见包 README） |
 
-修改 `packages/*` 源码后需重新构建（模板消费 dist）：`pnpm --filter @octopus/utils build`（`@octopus/components` 为源码分发，无需构建）。
+开发模式下模板通过 Vite alias 直连 `@octopus/utils`、`@octopus/composables` 源码，修改即时热更新，无需手动重新构建；生产构建仍消费 `dist`（由 turbo `^build` 自动构建，手动构建可执行 `pnpm --filter @octopus/utils build`）。`@octopus/components` 为源码分发，无需构建。
 
 ## 代码脚手架
 
@@ -96,14 +96,14 @@ pnpm create:package <name> [description] [--tsdown | --vite] [--example | --no-e
 
 **example 示例页是创建期选项**（交互询问，默认否；`--example` / `--no-example` 直接指定）：生成 `example/`（`index.html` + 入口，直接引用包源码、不参与构建产物）与 `"example": "vite example"` 脚本，以 `example/` 为根启动 vite dev server 预览——tsdown 没有 dev server 能力，示例页伺服统一由 vite 承担，与构建器选择无关（tsdown 预设仅在生成 example 时才引入 vite 依赖）。
 
-生成内容：`package.json`（exports 双格式映射 + `dev`/`build` 脚本，依赖走 catalog）、构建配置（`tsdown.config.ts` 或 `vite.config.ts`）、`tsconfig.json`、`src/index.ts`（选择 example 时另含 `example/` 示例页）。新增子路径导出时在构建配置的入口与 `package.json` 的 `exports` 同步追加。
+生成内容：`package.json`（exports 双格式映射 + `dev`/`build` 脚本，依赖走 catalog）、构建配置（`tsdown.config.ts` 或 `vite.config.ts`）、`tsconfig.json`、`src/index.ts`（选择 example 时另含 `example/` 示例页）。新增子路径导出时在构建配置的入口与 `package.json` 的 `exports` 同步追加。通过 `create:package` 新建的共享包默认仍按 `dist` 消费；如需享受开发模式直连源码，需同步在对应模板的 `vite.config.ts`（`workspaceSourceAlias`）与 `tsconfig`（`paths`）中登记映射。
 
 生成后：
 
 ```bash
 pnpm install                                # 链接 workspace 依赖
 # 消费方 package.json 添加 "@octopus/<name>": "workspace:*"（引用其他 workspace 包一律用 workspace:* 协议）
-pnpm --filter @octopus/<name> build         # 构建产物（模板消费 dist）
+pnpm --filter @octopus/<name> build         # 构建产物（生产构建消费 dist；utils/composables 开发模式直连源码）
 ```
 
 ## 依赖版本管理（catalog）

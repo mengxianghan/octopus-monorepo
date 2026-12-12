@@ -3,7 +3,11 @@
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@octopus/utils": ["../../packages/utils/src/index.ts"],
+      "@octopus/composables": ["../../packages/composables/src/index.ts"],
+      "@octopus/composables/pc": ["../../packages/composables/src/pc/index.ts"],
+      "@octopus/composables/web": ["../../packages/composables/src/web/index.ts"]
     },
     "types": [
       "vite-plugin-vue-layouts-next/client",

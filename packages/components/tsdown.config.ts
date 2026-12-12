@@ -7,7 +7,6 @@ export default defineConfig({
   clean: true,
   fixedExtension: false,
   minify: false,
-  splitting: true,
   sourcemap: true,
   format: ['esm'],
   // JS 保留对提取出的 style.css 的 import，宿主应用自动引入组件样式
