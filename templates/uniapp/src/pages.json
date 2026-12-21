@@ -85,6 +85,12 @@
           "style": {
             "navigationBarTitleText": "Dnd 嵌套拖拽"
           }
+        },
+        {
+          "path": "pages/dnd-grid/index",
+          "style": {
+            "navigationBarTitleText": "Dnd 宫格拖拽"
+          }
         }
       ]
     },

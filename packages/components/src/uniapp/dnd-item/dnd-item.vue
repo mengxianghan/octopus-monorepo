@@ -47,7 +47,7 @@ let dropItemInfo: DndItemInfo | null = null
 let currentIndex = -1
 let targetIndex = 0
 
-const translateY = ref(0)
+const translate = ref({ x: 0, y: 0 })
 
 const rectItem: DndRectItem = {
   key: '',
@@ -87,10 +87,10 @@ let rectInfoList: RectItemEntry[] | null = null
 
 function immediateStart() {
   Promise.all(dndContext.rectItems.map(rectItem => rectItem.getRect())).then((rects) => {
+    // 不排序：rectItems 挂载顺序与 list 渲染顺序一致（grid 模式下必须按此顺序对应槽位）
     rectInfoList = rects
       .map((rect, i) => ({ rect, key: dndContext.rectItems[i].key }))
       .filter(entry => entry.rect)
-      .sort((a, b) => a.rect.top - b.rect.top)
   })
 }
 
@@ -101,7 +101,7 @@ function start() {
   }
 }
 
-function move(delta: number) {
+function move(deltaX: number, deltaY: number) {
   const list = rectInfoList
   if (!list) {
     return
@@ -117,13 +117,32 @@ function move(delta: number) {
     dndContext.dragStart(currentIndex)
   }
 
-  translateY.value = delta
+  translate.value = { x: deltaX, y: deltaY }
 
   const { rect } = list[currentIndex]
 
   targetIndex = (() => {
-    if (delta < 0) {
-      const top = rect.top + delta
+    if (dndContext.direction === 'grid') {
+      // 落点槽位 = 被拖项中心（跟随位移）距离最近的槽位中心
+      const centerX = (rect.left + rect.right) / 2 + deltaX
+      const centerY = (rect.top + rect.bottom) / 2 + deltaY
+      let nearest = currentIndex
+      let minDistance = Infinity
+      for (let i = 0; i < list.length; i++) {
+        const targetRect = list[i].rect
+        const dx = centerX - (targetRect.left + targetRect.right) / 2
+        const dy = centerY - (targetRect.top + targetRect.bottom) / 2
+        const distance = dx * dx + dy * dy
+        if (distance < minDistance) {
+          minDistance = distance
+          nearest = i
+        }
+      }
+      return nearest
+    }
+
+    if (deltaY < 0) {
+      const top = rect.top + deltaY
       for (let i = 0; i < currentIndex; i++) {
         const targetRect = list[i].rect
         if (top < targetRect.top + targetRect.height / 2) {
@@ -131,8 +150,8 @@ function move(delta: number) {
         }
       }
     }
-    else if (delta > 0) {
-      const bottom = rect.bottom + delta
+    else if (deltaY > 0) {
+      const bottom = rect.bottom + deltaY
       for (let i = list.length - 1; i > currentIndex; i--) {
         const targetRect = list[i].rect
         if (bottom > targetRect.bottom - targetRect.height / 2) {
@@ -147,14 +166,22 @@ function move(delta: number) {
   const targetItemInfo = targetListItem?.itemInfo
 
   if (targetItemInfo && dropItemInfo !== targetItemInfo) {
-    rectInfoList!.forEach((item, index) => {
-      const listItem = dndContext.list.find(l => l.key === item.key)
+    // 槽位填充：被拖项悬停 targetIndex 槽位，其余项保持相对顺序填充剩余槽位，
+    // 每项的让位位移 = 应去槽位 rect − 自身原 rect（像素，同时覆盖横纵向）
+    rectInfoList!.forEach((entry, index) => {
+      const listItem = dndContext.list.find(l => l.key === entry.key)
       if (!listItem) {
         return
       }
-      listItem.itemInfo.offset = index < currentIndex
-        ? (index >= targetIndex ? 1 : 0)
-        : (index > currentIndex ? (index <= targetIndex ? -1 : 0) : 0)
+      if (index === currentIndex) {
+        listItem.itemInfo.offsetX = 0
+        listItem.itemInfo.offsetY = 0
+        return
+      }
+      const visualIndex = index < currentIndex ? index : index - 1
+      const slot = visualIndex < targetIndex ? visualIndex : visualIndex + 1
+      listItem.itemInfo.offsetX = list[slot].rect.left - entry.rect.left
+      listItem.itemInfo.offsetY = list[slot].rect.top - entry.rect.top
     })
     if (dropItemInfo) {
       dndContext.dragMove(currentIndex, targetIndex)
@@ -172,10 +199,11 @@ function end() {
   if (selfItemInfo.value) {
     selfItemInfo.value.dragging = false
   }
-  translateY.value = 0
+  translate.value = { x: 0, y: 0 }
   currentIndex = -1
   dndContext.list.forEach(({ itemInfo }) => {
-    itemInfo.offset = 0
+    itemInfo.offsetX = 0
+    itemInfo.offsetY = 0
   })
   if (fromIndex !== -1) {
     dndContext.drop(fromIndex, toIndex)
@@ -200,12 +228,12 @@ const dndItemClass = computed(() => cn(
 ))
 
 const dndItemStyle = computed(() => {
-  const y = selfItemInfo.value?.dragging
-    ? translateY.value
-    : dndContext.currentHeight * (selfItemInfo.value?.offset || 0)
+  const info = selfItemInfo.value
+  const x = info?.dragging ? translate.value.x : (info?.offsetX || 0)
+  const y = info?.dragging ? translate.value.y : (info?.offsetY || 0)
 
   return normalizeStyle([
-    { transform: `translate3d(0, ${y}px, 0)` },
+    { transform: `translate3d(${x}px, ${y}px, 0)` },
     props.styles?.root,
   ])
 })

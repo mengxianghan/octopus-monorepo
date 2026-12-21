@@ -3,6 +3,7 @@ import {
   navigateToComponentContainer,
   navigateToComponentDnd,
   navigateToComponentDndEditable,
+  navigateToComponentDndGrid,
   navigateToComponentDndNested,
   navigateToComponentFixed,
   navigateToComponentList,
@@ -68,6 +69,11 @@ const entries = [
     name: 'DndNested',
     desc: '嵌套拖拽：内外两层独立排序',
     onClick: navigateToComponentDndNested,
+  },
+  {
+    name: 'DndGrid',
+    desc: '宫格拖拽：横纵向让位 / 最近落点',
+    onClick: navigateToComponentDndGrid,
   },
 ]
 </script>

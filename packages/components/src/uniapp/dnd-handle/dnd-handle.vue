@@ -43,7 +43,7 @@ const [
     itemContext.start()
   },
   move: (_, { delta }) => {
-    itemContext.move(delta.y)
+    itemContext.move(delta.x, delta.y)
   },
   end: () => {
     itemContext.end()

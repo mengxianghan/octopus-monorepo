@@ -20,7 +20,7 @@ export interface DndItemSlots {
 export interface DndItemContext {
   immediateStart: () => void
   start: () => void
-  move: (delta: number) => void
+  move: (deltaX: number, deltaY: number) => void
   end: () => void
 }
 

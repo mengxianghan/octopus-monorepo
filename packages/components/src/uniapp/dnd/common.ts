@@ -8,12 +8,20 @@ export type DndClassNames = 'root'
 
 export type DndStyleNames = 'root'
 
+export type DndDirection = 'vertical' | 'grid'
+
 export interface DndProps<T> {
   list?: T[]
+  /**
+   * 拖拽方向：vertical 垂直列表（默认）；grid 宫格，支持横纵向让位
+   */
+  direction?: DndDirection
   classes?: Partial<Record<DndClassNames, string>>
   styles?: Partial<Record<DndStyleNames, CSSProperties>>
 }
 
+// 注意：默认值不在此声明——withDefaults 中出现默认值的 prop 不会生成运行时声明，
+// 小程序端 u-p 通道的对应值不会进入 props（详见 dnd.vue 中 direction 的兜底）
 export const defaultDndProps = {}
 
 export interface DndSlots<T> {
@@ -28,7 +36,12 @@ export interface DndEmits<T> {
 }
 
 export interface DndItemInfo {
-  offset: number
+  /**
+   * 让位位移（px）：拖动中被拖项悬停其他槽位时，该项被挤往的槽位与自身槽位的坐标差。
+   * vertical 模式下 offsetY 为被拖项高度的倍数，offsetX 恒为 0
+   */
+  offsetX: number
+  offsetY: number
   dragging: boolean
 }
 
@@ -67,6 +80,7 @@ export interface DndClaimedItem<T> {
 export interface DndContext<T> {
   list: DndListItem<T>[]
   dragging: boolean
+  direction: DndDirection
   currentHeight: number
   dragStart: (itemIndex: number) => void
   dragMove: (itemIndex: number, insertIndex: number) => void

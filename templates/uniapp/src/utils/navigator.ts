@@ -94,6 +94,12 @@ export function navigateToComponentDndNested() {
   })
 }
 
+export function navigateToComponentDndGrid() {
+  router.navigateTo({
+    path: '/subpackages/component/pages/dnd-grid/index',
+  })
+}
+
 export function navigateToUserLogin() {
   router.navigateTo({
     path: '/subpackages/user/pages/login/index',

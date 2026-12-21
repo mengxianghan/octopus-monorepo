@@ -47,7 +47,8 @@ const dndList = computed(() => {
     return reactive({
       data: item,
       itemInfo: reactive({
-        offset: 0,
+        offsetX: 0,
+        offsetY: 0,
         dragging: false,
       }),
       key,
@@ -114,6 +115,8 @@ provide<DndContext<any>>(
   reactive({
     list: dndList,
     dragging,
+    // props.direction 未声明时（未传）兜底 vertical；props 声明见 common.ts 注意事项
+    direction: computed(() => props.direction || 'vertical'),
     currentHeight: 0,
     dragStart,
     dragMove,
