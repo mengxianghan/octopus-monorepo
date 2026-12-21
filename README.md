@@ -26,8 +26,11 @@ pnpm clean            # 清理产物和 node_modules
 # 只操作某个应用（pnpm app 转发 turbo --filter；省略项目名/命令时交互选择）
 pnpm app <项目> dev            # 启动开发，如 pnpm app uniapp dev（uniapp 自动映射 dev:h5）
 pnpm app <项目> build [环境]   # 构建，环境默认 test，如 pnpm app vue-mobile build prod
+pnpm app <项目> open:mp-<平台> [dev|build]  # 打开或检查已有小程序产物，缺省选择最近生成的 dev/build 产物
 pnpm app <项目> <任务>         # 透传任意任务，如 pnpm app vue-pc type-check
 ```
+
+`open:mp-*` 支持 `mp-weixin`、`mp-alipay`、`mp-baidu`、`mp-toutiao`、`mp-jd`、`mp-kuaishou`、`mp-qq`、`mp-xhs`、`mp-lark`。目前仅微信接入 CLI 自动打开，其他平台校验产物后输出手动导入目录。各平台默认 CLI 路径在 `scripts/open-miniprogram.ts` 的 `MP_PLATFORMS` 中预留，仅配置路径不会启用未实现的自动适配。命令只处理已有产物，不触发编译；微信首次使用需开启「设置 → 安全设置 → 服务端口」，非默认路径可通过 `WECHAT_DEVTOOLS_CLI` 指定。
 
 ## 共享包
 

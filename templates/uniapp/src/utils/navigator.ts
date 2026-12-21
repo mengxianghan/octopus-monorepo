@@ -76,6 +76,24 @@ export function navigateToComponentSafeArea() {
   })
 }
 
+export function navigateToComponentDnd() {
+  router.navigateTo({
+    path: '/subpackages/component/pages/dnd/index',
+  })
+}
+
+export function navigateToComponentDndEditable() {
+  router.navigateTo({
+    path: '/subpackages/component/pages/dnd-editable/index',
+  })
+}
+
+export function navigateToComponentDndNested() {
+  router.navigateTo({
+    path: '/subpackages/component/pages/dnd-nested/index',
+  })
+}
+
 export function navigateToUserLogin() {
   router.navigateTo({
     path: '/subpackages/user/pages/login/index',

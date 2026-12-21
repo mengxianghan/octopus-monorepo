@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import {
   navigateToComponentContainer,
+  navigateToComponentDnd,
+  navigateToComponentDndEditable,
+  navigateToComponentDndNested,
   navigateToComponentFixed,
   navigateToComponentList,
   navigateToComponentListAutoFill,
@@ -50,6 +53,21 @@ const entries = [
     name: 'SafeArea',
     desc: '安全区占位：刘海 / Home Indicator 适配',
     onClick: navigateToComponentSafeArea,
+  },
+  {
+    name: 'Dnd',
+    desc: '拖拽排序：手柄拖拽 / 事件回调 / v-model 同步顺序',
+    onClick: navigateToComponentDnd,
+  },
+  {
+    name: 'DndEditable',
+    desc: '动态增删：增删后继续拖拽 / 行内编辑',
+    onClick: navigateToComponentDndEditable,
+  },
+  {
+    name: 'DndNested',
+    desc: '嵌套拖拽：内外两层独立排序',
+    onClick: navigateToComponentDndNested,
   },
 ]
 </script>

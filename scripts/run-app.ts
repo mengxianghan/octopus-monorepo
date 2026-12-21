@@ -1,8 +1,11 @@
+import type { MpPlatform } from './open-miniprogram'
+import type { ProjectFlavor, ProjectInfo } from './utils'
 import { spawn } from 'node:child_process'
 import path from 'node:path'
 import process from 'node:process'
 import { consola } from 'consola'
 import fse from 'fs-extra'
+import { MP_PLATFORMS, openMp } from './open-miniprogram'
 import { resolveProject } from './utils'
 
 /**
@@ -11,9 +14,11 @@ import { resolveProject } from './utils'
  * 用法：
  *   pnpm app <项目> dev            启动开发（uniapp 项目自动映射 dev:h5）
  *   pnpm app <项目> build [环境]   构建（环境默认 test，映射 build:<环境>）
+ *   pnpm app <项目> open:mp-<平台> [dev|build]        打开或检查已有小程序产物，缺省选择最近生成的产物
  *   pnpm app <项目> <任务>         透传目标项目 package.json 中的任意任务（type-check / test / gen:xxx 等）
  *
- * 项目名省略时交互选择；命令省略时从目标项目的 scripts 中交互选择。
+ * 项目名省略时交互选择；命令省略时从目标项目的 scripts 与本地扩展命令中交互选择。
+ * 新增本地扩展命令（不经过目标项目 scripts）在下方 LOCAL_COMMANDS 中配置。
  *
  * 扩展参数（通用机制，与具体项目无关）：
  *   --after-build <命令>   构建任务（build:<env>）成功后执行指定命令，
@@ -22,6 +27,23 @@ import { resolveProject } from './utils'
  *   如 zhixue 借此在构建后打部署 ZIP 包：
  *   esno scripts/run-app.ts --after-build "esno scripts/build.ts {project} {env}"
  */
+
+interface LocalCommand {
+  /** 命令名（由 run-app 本地执行，不要求目标项目 scripts 中存在） */
+  command: string
+  /** 限定可用的项目类型，缺省表示所有类型可用 */
+  flavors?: ProjectFlavor[]
+  /** 是否追加到交互任务列表尾部，默认 true */
+  prompt?: boolean
+  /** 本地执行逻辑，不经过 turbo / pnpm 子进程 */
+  handler: (project: ProjectInfo, target?: string) => Promise<void>
+}
+
+const LOCAL_COMMANDS: LocalCommand[] = (Object.keys(MP_PLATFORMS) as MpPlatform[]).map(platform => ({
+  command: `open:${platform}`,
+  flavors: ['uniapp'],
+  handler: (project, target) => openMp(platform, project.dir, target),
+}))
 
 /** 从参数列表中提取 --after-build 标志及其命令值（可出现在任意位置），剩余参数原样返回 */
 function extractAfterBuild(argv: string[]): { afterBuild?: string, args: string[] } {
@@ -84,12 +106,32 @@ async function main() {
 
   let [command, env] = args
   if (!command) {
+    const extraTasks = LOCAL_COMMANDS
+      .filter(rule => rule.prompt !== false && (!rule.flavors || rule.flavors.includes(project.flavor)))
+      .map(rule => rule.command)
     command = await consola.prompt(`选择要在 ${project.name} 执行的任务：`, {
       type: 'select',
-      options: Object.keys(scripts),
+      options: [...Object.keys(scripts), ...extraTasks],
     })
     if (!command)
       return
+  }
+
+  const localCommand = LOCAL_COMMANDS.find(rule => rule.command === command)
+  if (localCommand) {
+    if (localCommand.flavors && !localCommand.flavors.includes(project.flavor)) {
+      consola.error(`项目 ${project.name} 不是 ${localCommand.flavors.join(' / ')} 项目，不支持 ${localCommand.command}`)
+      process.exitCode = 1
+      return
+    }
+    try {
+      await localCommand.handler(project, env)
+    }
+    catch (error) {
+      consola.error(error instanceof Error ? error.message : String(error))
+      process.exitCode = 1
+    }
+    return
   }
 
   const task = resolveTask(command, env, scripts)

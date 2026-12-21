@@ -67,6 +67,24 @@
           "style": {
             "navigationBarTitleText": "List 局部滚动"
           }
+        },
+        {
+          "path": "pages/dnd/index",
+          "style": {
+            "navigationBarTitleText": "Dnd 基础拖拽"
+          }
+        },
+        {
+          "path": "pages/dnd-editable/index",
+          "style": {
+            "navigationBarTitleText": "Dnd 动态增删"
+          }
+        },
+        {
+          "path": "pages/dnd-nested/index",
+          "style": {
+            "navigationBarTitleText": "Dnd 嵌套拖拽"
+          }
         }
       ]
     },
@@ -105,7 +123,7 @@
     "autoscan": true,
     "custom": {
       "^wd-(.*)": "@wot-ui/ui/components/wd-$1/wd-$1.vue",
-      "^y-(container|fixed|list|modal|nav-bar|safe-area)$": "@octopus/components/uniapp/$1/$1.vue"
+      "^y-(container|fixed|list|modal|nav-bar|safe-area|dnd|dnd-item|dnd-handle)$": "@octopus/components/uniapp/$1/$1.vue"
     }
   },
   "globalStyle": {
