@@ -7,6 +7,7 @@ import plugin from 'tailwindcss/plugin'
  * 1. not-first / not-last variant（v4 的 not-* variant 在 v3 中自定义实现）
  * 2. .scroll-none 隐藏滚动条
  * 3. .scrollbar 细滚动条（6px，thumb 取 --color-bg-fill-secondary，hover 取 --color-bg-fill）
+ * 4. .wx-button-reset 重置微信小程序原生 button 默认样式（含 ::after 伪元素边框线）
  */
 const sharedPlugin = plugin(({ addVariant, addUtilities }) => {
   addVariant('not-first', '&:not(:first-child)')
@@ -37,6 +38,22 @@ const sharedPlugin = plugin(({ addVariant, addUtilities }) => {
       },
       '&::-webkit-scrollbar-corner': {
         backgroundColor: 'transparent',
+      },
+    },
+    '.wx-button-reset': {
+      'padding': '0',
+      'margin': '0',
+      'backgroundColor': 'transparent',
+      'border': 'none',
+      'borderRadius': '0',
+      'fontSize': 'inherit',
+      'lineHeight': 'inherit',
+      'color': 'inherit',
+      'textAlign': 'inherit',
+      // 微信 button 的可见边框由 ::after 伪元素渲染，只清 border 不够
+      '&::after': {
+        border: 'none',
+        borderRadius: '0',
       },
     },
   })

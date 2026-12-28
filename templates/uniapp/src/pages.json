@@ -91,6 +91,12 @@
           "style": {
             "navigationBarTitleText": "Dnd 宫格拖拽"
           }
+        },
+        {
+          "path": "pages/wx-button-reset/index",
+          "style": {
+            "navigationBarTitleText": "wx-button-reset"
+          }
         }
       ]
     },

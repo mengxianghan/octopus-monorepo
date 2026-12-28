@@ -63,6 +63,8 @@ function resetBasic() {
           <y-dnd-item
             v-for="(item, index) in list"
             :key="item.slotKey"
+            :classes="{ active: 'scale-[1.02] rounded-lg bg-primary/10' }"
+            :styles="{ active: { boxShadow: '0 4px 16px rgb(0 0 0 / 0.12)' } }"
           >
             <view
               class="flex items-center gap-3 px-4 py-3.5"

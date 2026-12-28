@@ -12,6 +12,7 @@ import {
   navigateToComponentModal,
   navigateToComponentNavBar,
   navigateToComponentSafeArea,
+  navigateToComponentWxButtonReset,
 } from '@/utils'
 
 const entries = [
@@ -74,6 +75,11 @@ const entries = [
     name: 'DndGrid',
     desc: '宫格拖拽：横纵向让位 / 最近落点',
     onClick: navigateToComponentDndGrid,
+  },
+  {
+    name: 'wx-button-reset',
+    desc: '微信 button 重置：default / disabled / loading 三态',
+    onClick: navigateToComponentWxButtonReset,
   },
 ]
 </script>

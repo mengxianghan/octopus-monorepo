@@ -225,6 +225,7 @@ const dndItemClass = computed(() => cn(
   !selfItemInfo.value?.dragging && dndContext.dragging && 'y-dnd-item--passive',
   itemId,
   props.classes?.root,
+  selfItemInfo.value?.dragging && props.classes?.active,
 ))
 
 const dndItemStyle = computed(() => {
@@ -235,6 +236,7 @@ const dndItemStyle = computed(() => {
   return normalizeStyle([
     { transform: `translate3d(${x}px, ${y}px, 0)` },
     props.styles?.root,
+    info?.dragging && props.styles?.active,
   ])
 })
 </script>
@@ -251,7 +253,6 @@ const dndItemStyle = computed(() => {
 <style scoped lang="scss">
 .y-dnd-item--active {
   z-index: 1;
-  box-shadow: var(--y-dnd-dragging-shadow, 0 0 2px 0 rgb(0 0 0 / 0.1), 0 2px 12px rgb(0 0 0 / 0.2));
 }
 
 .y-dnd-item--passive {

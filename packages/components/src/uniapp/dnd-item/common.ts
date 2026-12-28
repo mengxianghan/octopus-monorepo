@@ -2,9 +2,9 @@ import type { CSSProperties, InjectionKey } from 'vue'
 
 export type DndItemInstance = InstanceType<typeof import('./dnd-item.vue')['default']>
 
-export type DndItemClassNames = 'root'
+export type DndItemClassNames = 'root' | 'active'
 
-export type DndItemStyleNames = 'root'
+export type DndItemStyleNames = 'root' | 'active'
 
 export interface DndItemProps {
   classes?: Partial<Record<DndItemClassNames, string>>

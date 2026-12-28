@@ -100,6 +100,12 @@ export function navigateToComponentDndGrid() {
   })
 }
 
+export function navigateToComponentWxButtonReset() {
+  router.navigateTo({
+    path: '/subpackages/component/pages/wx-button-reset/index',
+  })
+}
+
 export function navigateToUserLogin() {
   router.navigateTo({
     path: '/subpackages/user/pages/login/index',
